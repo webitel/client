@@ -414,8 +414,9 @@ export default {
 					controlAgentScreen: 'Controlar la pantalla del agente',
 					schemeVariablesDescription:
 						'Otorga permiso para acceder y gestionar la sección de Variables globales',
-					imReadAll: 'Acceder a todos los chats',
-					imReadAllDescription: 'Otorga permiso para leer todos los chats',
+					imReadAll: 'Ver todos los chats (IM Chats)',
+					imReadAllDescription:
+						'Ver todos los chats en el nuevo módulo IM Chats. Los permisos para los chats actuales se gestionan por separado.',
 				},
 				addPermission: 'Añadir permiso de rol',
 				usage: 'Uso',

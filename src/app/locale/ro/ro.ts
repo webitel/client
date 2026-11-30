@@ -412,8 +412,9 @@ export default {
 					controlAgentScreen: 'Controlul ecranului agentului',
 					schemeVariablesDescription:
 						'Permite accesarea și gestionarea secțiunii de variabile globale',
-					imReadAll: 'Acces la toate chaturile',
-					imReadAllDescription: 'Permite citirea tuturor chaturilor',
+					imReadAll: 'Vizualizarea tuturor chaturilor (IM Chats)',
+					imReadAllDescription:
+						'Vizualizarea tuturor chaturilor din noul modul IM Chats. Permisiunile pentru chaturile curente sunt gestionate separat.',
 				},
 				addPermission: 'Adaugă permisiune rol',
 				usage: 'Utilizare',

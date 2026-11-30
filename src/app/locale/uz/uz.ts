@@ -412,8 +412,9 @@ export default {
 					controlAgentScreen: 'Agent ekranini boshqarish',
 					schemeVariablesDescription:
 						"Ruxsat beradi Global o'zgaruvchilar bo'limiga kirish va boshqarish",
-					imReadAll: 'Barcha chatlarga kirish',
-					imReadAllDescription: "Barcha chatlarni o'qishga ruxsat beradi",
+					imReadAll: "Barcha chatlarni ko'rish (IM Chats)",
+					imReadAllDescription:
+						"Yangi IM Chats modulidagi barcha chatlarni ko'rish. Joriy chatlar uchun alohida ruxsatlar amal qiladi.",
 				},
 				addPermission: "Ruxsat qo'shish",
 				usage: 'Ishlatish',

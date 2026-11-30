@@ -415,8 +415,9 @@ export default {
 					controlAgentScreen: 'Контролювати екран оператора',
 					controlAgentScreenDescription:
 						'Надає дозвіл на підключення до екрану, здійснення, перегляд та завантаження його записів та знімків',
-					imReadAll: 'Доступ до всіх чатів',
-					imReadAllDescription: 'Надає дозвіл на читання всіх чатів',
+					imReadAll: 'Переглядати всі чати (IM Chats)',
+					imReadAllDescription:
+						'Переглядати всі чати в новому модулі IM Chats. Для поточних чатів діють окремі права.',
 					schemeVariablesDescription:
 						'Надає дозвіл на керування розділом Глобальні змінні',
 				},

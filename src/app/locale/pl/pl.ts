@@ -411,8 +411,9 @@ export default {
 					controlAgentScreen: 'Sterowanie ekranem agenta',
 					schemeVariablesDescription:
 						'Uprawnienie do uzyskiwania dostępu i zarządzania sekcją Zmienne globalne',
-					imReadAll: 'Dostęp do wszystkich czatów',
-					imReadAllDescription: 'Uprawnienie do odczytu wszystkich czatów',
+					imReadAll: 'Przeglądanie wszystkich czatów (IM Chats)',
+					imReadAllDescription:
+						'Przeglądanie wszystkich czatów w nowym module IM Chats. Uprawnienia do bieżących czatów są zarządzane osobno.',
 				},
 				addPermission: 'Dodaj uprawnienie roli',
 				usage: 'Użycie',
