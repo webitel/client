@@ -408,6 +408,9 @@ export default {
 					controlAgentScreen: 'Điều khiển màn hình đại lý',
 					schemeVariablesDescription:
 						'Cấp quyền để truy cập và quản lý phần Biến toàn cầu',
+					imReadAll: 'Xem tất cả cuộc trò chuyện (IM Chats)',
+					imReadAllDescription:
+						'Xem tất cả cuộc trò chuyện trong mô-đun IM Chats mới. Quyền đối với các cuộc trò chuyện hiện tại được quản lý riêng.',
 				},
 				addPermission: 'Thêm quyền hạn vai trò',
 				usage: 'Sử dụng',

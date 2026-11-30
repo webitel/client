@@ -409,6 +409,9 @@ export default {
 					controlAgentScreen: 'Control agent screen',
 					controlAgentScreenDescription:
 						'Grants permission to connect to the screen, record it, view recordings and screenshots, and download them',
+					imReadAll: 'View all chats (IM Chats)',
+					imReadAllDescription:
+						'View all chats in the new IM Chats module. Permissions for current chats are managed separately.',
 				},
 				addPermission: 'Add role permission',
 				usage: 'Usage',

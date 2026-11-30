@@ -407,6 +407,9 @@ export default {
 					controlAgentScreen: 'Агент экранын басқару',
 					schemeVariablesDescription:
 						'Жалпы айнымалылар бөлімін басқаруға рұқсат',
+					imReadAll: 'Барлық чаттарды қарау (IM Chats)',
+					imReadAllDescription:
+						'Жаңа IM Chats модуліндегі барлық чаттарды қарау. Ағымдағы чаттар үшін бөлек құқықтар қолданылады.',
 				},
 				addPermission: 'Рұқсат қосу',
 				usage: 'Пайдалану',
