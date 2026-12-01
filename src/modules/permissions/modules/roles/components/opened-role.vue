@@ -69,7 +69,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
-import RouteNames from '../../../../../app/router/_internals/RouteNames.enum';
+import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import RolesRouteNames from '../router/_internals/RolesRouteNames.enum';
 import { useRolesCardStore } from '../stores/card/rolesCardStore';
 
@@ -114,7 +114,7 @@ const tabs = computed<CardTab[]>(() => [
 
 const { currentTab, changeTab } = useCardTabs(tabs);
 
-const { close } = useClose(RouteNames.ROLES);
+const { close } = useClose(RouteNames.Roles);
 
 const path = computed(() => [
 	{
@@ -135,7 +135,10 @@ const path = computed(() => [
 
 const { saveOptions } = useSaveCopy(() =>
 	RolesAPI.add({
-		itemInstance: modelValue.value,
+		itemInstance: {
+			...modelValue.value,
+			id: undefined,
+		},
 	}),
 );
 </script>

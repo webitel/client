@@ -16,6 +16,30 @@ vi.mock('@webitel/api-services/api', () => ({
 	},
 }));
 
+// [Claude] the real one needs a component (i18n, toasts); this keeps its contract: loader state, errors swallowed
+vi.mock('@webitel/ui-sdk/composables', async () => {
+	const { computed, ref } = await import('vue');
+	return {
+		useImportAction: () => {
+			const running = ref(0);
+			return {
+				isImporting: computed(() => running.value > 0),
+				runImport: async ({ run }) => {
+					running.value += 1;
+					try {
+						await run(() => {});
+						return true;
+					} catch {
+						return false;
+					} finally {
+						running.value -= 1;
+					}
+				},
+			};
+		},
+	};
+});
+
 vi.mock('@vueuse/core', async () => {
 	const { shallowRef } = await import('vue');
 	return {
@@ -55,12 +79,16 @@ describe('useMediaUpload', () => {
 		expect(upload.isUploading.value).toBe(true);
 		await pending;
 
-		expect(uploadMedia).toHaveBeenCalledWith(files);
+		expect(uploadMedia).toHaveBeenCalledWith(files, {
+			notifySuccess: false,
+			notifyNetworkError: false,
+		});
 		expect(upload.isUploading.value).toBe(false);
 		expect(onUploaded).toHaveBeenCalledOnce();
 	});
 
-	it('reloads the list even when the upload fails', async () => {
+	// [Claude] https://webitel.atlassian.net/browse/WTEL-11052
+	it('does not reload the list when the upload fails', async () => {
 		uploadMedia.mockRejectedValue(new Error('Too big'));
 		const onUploaded = vi.fn();
 		const upload = useMediaUpload({
@@ -70,7 +98,7 @@ describe('useMediaUpload', () => {
 		await handlers.pick?.(files as unknown as FileList);
 
 		expect(upload.isUploading.value).toBe(false);
-		expect(onUploaded).toHaveBeenCalledOnce();
+		expect(onUploaded).not.toHaveBeenCalled();
 	});
 
 	it('ignores an empty pick', async () => {

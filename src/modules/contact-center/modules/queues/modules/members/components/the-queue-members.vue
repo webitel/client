@@ -10,7 +10,8 @@
       >
         <template #primary-action>
           <wt-button-select
-            :disabled="disableUserInput"
+            :disabled="disableUserInput || isImporting"
+            :loading="isImporting"
             :options="saveOptions"
             @click="create"
             @click:option="({ callback }) => callback()"
@@ -59,6 +60,7 @@
 
       <upload-popup
         :file="csvFile"
+        :import-runner="importCsv"
         :parent-id="queueId"
         @close="closeCsvPopup"
       />
@@ -216,14 +218,16 @@
               {{ item.attempts || 0 }}
             </template>
             <template #agent="{ item }">
-              <adm-item-link
+              <wt-item-link
                 v-if="item.agent"
-                :id="item.agent.id"
-                :route-name="RouteNames.AGENTS"
+                :link="{
+                  name: `${RouteNames.Agents}-card`,
+                  params: { id: item.agent.id },
+                }"
                 target="_blank"
               >
                 {{ item.agent.name }}
-              </adm-item-link>
+              </wt-item-link>
             </template>
             <template #bucket="{ item }">
               {{ item.bucket?.name }}
@@ -294,6 +298,10 @@ import {
 	TableFiltersPanelComponent as TableFiltersPanel,
 } from '@webitel/ui-datalist/filters';
 import { WtDisplayChipItems, WtTimeTooltip } from '@webitel/ui-sdk/components';
+import {
+	type ImportRunner,
+	useImportAction,
+} from '@webitel/ui-sdk/composables';
 import { FormatDateMode, IconAction } from '@webitel/ui-sdk/enums';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
@@ -311,7 +319,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
 import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
-import RouteNames from '../../../../../../../app/router/_internals/RouteNames.enum';
+import { RouteNames } from '../../../../../../../app/router/_internals/RouteNames.enum';
 import { useUserinfoStore } from '../../../../../../userinfo/stores/userinfoStore';
 import dummyPicDark from '../assets/adm-dummy-members-dark.svg';
 import dummyPicLight from '../assets/adm-dummy-members-light.svg';
@@ -591,8 +599,17 @@ const closeCsvPopup = () => {
 	return loadDataList();
 };
 
+/* [Claude] the popup closes on "Save" and the import continues here, so the list is reloaded once it is done */
+const { isImporting, runImport } = useImportAction();
+const importCsv: ImportRunner = async (job, options) => {
+	const succeeded = await runImport(job, options);
+	// [Claude] reload only after success: offline it would just fail again with another error toast (WTEL-11052)
+	if (succeeded) await loadDataList();
+	return succeeded;
+};
+
 const memberLink = (item: EngineMemberInQueue) => ({
-	name: `${RouteNames.MEMBERS}-card`,
+	name: `${RouteNames.Members}-card`,
 	params: {
 		queueId: queueId.value,
 		id: item.id,
@@ -601,7 +618,7 @@ const memberLink = (item: EngineMemberInQueue) => ({
 
 const create = () =>
 	router.push({
-		name: `${RouteNames.MEMBERS}-card`,
+		name: `${RouteNames.Members}-card`,
 		params: {
 			queueId: queueId.value,
 			id: 'new',
@@ -612,7 +629,7 @@ const edit = (item: EngineMemberInQueue) => router.push(memberLink(item));
 
 const close = () =>
 	router.push({
-		name: RouteNames.QUEUES,
+		name: RouteNames.Queues,
 	});
 
 const userChosenFilters = computed(() =>
@@ -675,12 +692,7 @@ onMounted(() =>
 );
 </script>
 
-<style
-  lang="scss"
-  scoped
->
-@use '@webitel/ui-sdk/src/css/main' as *;
-
+<style scoped>
 .the-queue-members__communications-counter {
   cursor: pointer;
 }

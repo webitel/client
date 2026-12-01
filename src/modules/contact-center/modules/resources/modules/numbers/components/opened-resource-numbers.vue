@@ -7,6 +7,7 @@
     <upload-popup
       v-if="csvFile && resourceId"
       :file="csvFile"
+      :import-runner="importCsv"
       :parent-id="resourceId"
       @close="closeCsvPopup"
     />
@@ -51,7 +52,8 @@
             />
           </template>
           <template #upload>
-            <upload-file-icon-btn
+            <wt-upload-file-icon-btn
+              :loading="isImporting"
               :disabled="disableUserInput || !resourceId"
               accept=".csv"
               class="icon-action"
@@ -128,6 +130,11 @@
 import { useNestedTableList } from '@webitel/ui-datalist';
 import { useCardListNavigation } from '@webitel/ui-datalist/card';
 import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
+import WtUploadFileIconBtn from '@webitel/ui-sdk/components/on-demand/wt-upload-file-icon-btn/wt-upload-file-icon-btn.vue';
+import {
+	type ImportRunner,
+	useImportAction,
+} from '@webitel/ui-sdk/composables';
 import { IconAction } from '@webitel/ui-sdk/enums';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
@@ -135,8 +142,6 @@ import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-
-import UploadFileIconBtn from '../../../../../../../app/components/utils/upload-file-icon-btn.vue';
 import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
 import { useResourcesCardStore } from '../../../stores/card/resourcesCardStore';
 import { useResourceNumbersDatalistStore } from '../stores/datalist/resourceNumbersDatalistStore';
@@ -205,6 +210,15 @@ const processCsv = (files: FileList | File[]) => {
 const closeCsvPopup = () => {
 	csvFile.value = null;
 	loadDataList();
+};
+
+/* [Claude] the popup closes on "Save" and the import continues here, so the list is reloaded once it is done */
+const { isImporting, runImport } = useImportAction();
+const importCsv: ImportRunner = async (job, options) => {
+	const succeeded = await runImport(job, options);
+	// [Claude] reload only after success: offline it would just fail again with another error toast (WTEL-11052)
+	if (succeeded) await loadDataList();
+	return succeeded;
 };
 
 const {

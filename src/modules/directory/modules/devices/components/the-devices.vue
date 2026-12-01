@@ -18,6 +18,7 @@
       <upload-popup
         v-if="csvFile"
         :file="csvFile"
+        :import-runner="importCsv"
         @close="closeCSVPopup"
       />
 
@@ -62,7 +63,8 @@
               />
             </template>
             <template #upload>
-              <upload-file-icon-btn
+              <wt-upload-file-icon-btn
+                :loading="isImporting"
                 v-if="hasCreateAccess"
                 accept=".csv"
                 class="icon-action"
@@ -106,7 +108,7 @@
             <template #name="{ item }">
               <wt-item-link
                 :link="{
-                  name: `${RouteNames.DEVICES}-card`,
+                  name: `${RouteNames.Devices}-card`,
                   params: { id: item.id },
                 }"
               >
@@ -122,7 +124,7 @@
               <wt-item-link
                 v-if="item.user"
                 :link="{
-                  name: `${RouteNames.USERS}-card`,
+                  name: `${RouteNames.Users}-card`,
                   params: { id: item.user.id },
                 }"
               >
@@ -178,6 +180,11 @@
 <script setup lang="ts">
 import type { ApiDevice } from '@webitel/api-services/gen/models';
 import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
+import WtUploadFileIconBtn from '@webitel/ui-sdk/components/on-demand/wt-upload-file-icon-btn/wt-upload-file-icon-btn.vue';
+import {
+	type ImportRunner,
+	useImportAction,
+} from '@webitel/ui-sdk/composables';
 import { IconAction } from '@webitel/ui-sdk/enums';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
@@ -186,10 +193,8 @@ import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-
-import UploadFileIconBtn from '../../../../../app/components/utils/upload-file-icon-btn.vue';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
-import RouteNames from '../../../../../app/router/_internals/RouteNames.enum';
+import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import DevicesRouteNames from '../router/_internals/DevicesRouteNames.enum';
 import { useDevicesDatalistStore } from '../stores';
 import DevicePopup from './create-device-popup.vue';
@@ -265,7 +270,7 @@ const create = () =>
 
 const edit = (item: ApiDevice) =>
 	router.push({
-		name: `${RouteNames.DEVICES}-card`,
+		name: `${RouteNames.Devices}-card`,
 		params: {
 			id: item.id,
 		},
@@ -289,12 +294,21 @@ const openHistory = (id: string) =>
 
 const closeHistoryPopup = () =>
 	router.push({
-		name: RouteNames.DEVICES,
+		name: RouteNames.Devices,
 	});
 
 const closeCSVPopup = () => {
 	csvFile.value = null;
 	loadDataList();
+};
+
+/* [Claude] the popup closes on "Save" and the import continues here, so the list is reloaded once it is done */
+const { isImporting, runImport } = useImportAction();
+const importCsv: ImportRunner = async (job, options) => {
+	const succeeded = await runImport(job, options);
+	// [Claude] reload only after success: offline it would just fail again with another error toast (WTEL-11052)
+	if (succeeded) await loadDataList();
+	return succeeded;
 };
 
 const stateClass = (state: number) => {
