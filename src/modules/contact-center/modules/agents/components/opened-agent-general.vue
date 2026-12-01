@@ -9,7 +9,7 @@
     <div class="opened-card-input-grid">
       <wt-single-select
         :show-clear="false"
-        :disabled="disableUserInput || !hasUserReadAccess"
+        :disabled="disableAgentCardInput || !hasUserReadAccess"
         :label="t('objects.user')"
         :search-method="AgentsAPI.getAgentUsersOptions"
         v-model:model-value="modelValue.user"
@@ -17,13 +17,13 @@
         required
       />
       <wt-single-select
-        :disabled="disableUserInput || !hasMediaReadAccess"
+        :disabled="disableAgentCardInput || !hasMediaReadAccess"
         :label="t('objects.lookups.media.mediaFiles', 1)"
         :search-method="MediaAPI.getLookup"
         v-model:model-value="modelValue.greetingMedia"
       />
       <wt-single-select
-        :disabled="disableUserInput || !hasTeamReadAccess"
+        :disabled="disableAgentCardInput || !hasTeamReadAccess"
         :label="t('objects.team')"
         :search-method="TeamsAPI.getLookup"
         v-model:model-value="modelValue.team"
@@ -31,58 +31,58 @@
         required
       />
       <wt-input-number
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.queue.progressiveCount')"
         v-model:model-value="modelValue.progressiveCount"
         :regle-validation="validationFields?.progressiveCount"
       />
       <wt-single-select
-        :disabled="disableUserInput || !hasRegionReadAccess"
+        :disabled="disableAgentCardInput || !hasRegionReadAccess"
         :label="t('objects.region')"
         :search-method="RegionsAPI.getLookup"
         v-model:model-value="modelValue.region"
       />
       <wt-input-number
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.ccenter.agents.chatCount')"
         v-model:model-value="modelValue.chatCount"
         :regle-validation="validationFields?.chatCount"
         required
       />
       <wt-multi-select
-        :disabled="disableUserInput || !hasAuditorReadAccess"
+        :disabled="disableAgentCardInput || !hasAuditorReadAccess"
         :label="t('objects.auditor')"
         :search-method="UsersAPI.getLookup"
         v-model:model-value="modelValue.auditor"
       />
       <wt-input-number
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.ccenter.agents.extraChatCount')"
         v-model:model-value="modelValue.extraChatCount"
         :regle-validation="validationFields?.extraChatCount"
       />
       <wt-multi-select
-        :disabled="disableUserInput || modelValue.isSupervisor || !hasSupervisorReadAccess"
+        :disabled="disableAgentCardInput || modelValue.isSupervisor || !hasSupervisorReadAccess"
         :label="t('objects.supervisor')"
         :search-method="AgentsAPI.getSupervisorOptions"
         v-model:model-value="modelValue.supervisor"
       />
       <wt-input-number
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.ccenter.agents.taskCount')"
         v-model:model-value="modelValue.taskCount"
         :regle-validation="validationFields?.taskCount"
         required
       />
       <wt-switcher
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.ccenter.agents.isSupervisor')"
         v-model:model-value="modelValue.isSupervisor"
         class="opened-agent-general__switcher"
       />
       <div class="opened-agent-general__switcher opened-agent-general__screen-control">
         <wt-switcher
-          :disabled="disableUserInput || disabledAgentScreenControl"
+          :disabled="disableAgentCardInput || disabledAgentScreenControl"
           :label="t('objects.ccenter.agents.agentScreenControl')"
           v-model:model-value="modelValue.screenControl"
         />
@@ -125,6 +125,9 @@ defineProps<{
 const { t } = useI18n();
 
 const { disableUserInput } = useUserAccessControl();
+const disableAgentCardInput = computed(
+	() => disableUserInput.value || !!modelValue.value.userDeactivated,
+);
 const { hasReadAccess: hasUserReadAccess } = useUserAccessControl(
 	WtObject.User,
 );

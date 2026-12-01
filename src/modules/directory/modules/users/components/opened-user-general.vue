@@ -10,7 +10,7 @@
         <div class="opened-user-general__card-content">
           <wt-input-text
             v-model:model-value="modelValue.name"
-            :disabled="disableUserInput"
+            :disabled="disableUserCardInput"
             :label="t('objects.name')"
             :regle-validation="validationFields?.name"
             required
@@ -18,7 +18,7 @@
 
           <wt-input-text
             v-model:model-value="modelValue.username"
-            :disabled="disableUserInput"
+            :disabled="disableUserCardInput"
             :label="t('objects.directory.users.login')"
             :regle-validation="validationFields?.username"
             required
@@ -27,7 +27,7 @@
           <wt-password
             v-model:model-value="modelValue.password"
             hide-hash
-            :disabled="disableUserInput"
+            :disabled="disableUserCardInput"
             :regle-validation="validationFields?.password"
             required
             :actions="[PasswordAction.Copy, PasswordAction.Generate]"
@@ -35,7 +35,7 @@
 
           <wt-input-text
             v-model:model-value="modelValue.extension"
-            :disabled="disableUserInput"
+            :disabled="disableUserCardInput"
             :label="t('objects.directory.users.extensions')"
             :regle-validation="validationFields?.extension"
           />
@@ -46,14 +46,14 @@
         <div class="opened-user-general__card-content">
           <wt-multi-select
             v-model:model-value="modelValue.roles"
-            :disabled="disableUserInput || !hasRolesReadAccess"
+            :disabled="disableUserCardInput || !hasRolesReadAccess"
             :label="t('objects.permissions.permissionsRole')"
             :search-method="loadRolesOptions"
           />
 
           <wt-multi-select
             v-model:model-value="modelValue.license"
-            :disabled="disableUserInput"
+            :disabled="disableUserCardInput"
             :label="t('objects.directory.license.license', 1)"
             :search-method="loadLicenseOptions"
           />
@@ -108,7 +108,7 @@
               {{ t('objects.directory.users.deviceGeneration') }}
             </p>
             <wt-switcher
-              :disabled="disableUserInput"
+              :disabled="disableUserCardInput"
               :label="t('objects.directory.users.generateDevice')"
               :model-value="modelValue.generateDevice"
               controlled
@@ -133,24 +133,49 @@
             </p>
             <wt-switcher
               v-model:model-value="modelValue.forcePasswordChange"
-              :disabled="disableUserInput"
+              :disabled="disableUserCardInput"
               :label="t('objects.directory.users.temporaryPassword')"
             />
           </div>
         </wt-card>
 
-        <wt-card v-if="isDisplayQRCode">
-          <qrcode-two-factor-auth :url="modelValue.totpUrl" />
+        <wt-card>
+          <div class="opened-user-general__card-content">
+            <header class="opened-user-general__card-header">
+              <wt-icon
+                :color="IconColor.INFO"
+                icon="user"
+              />
+              <wt-label>
+                {{ t('objects.userStatus.userStatus') }}
+              </wt-label>
+            </header>
+            <p class="opened-user-general__card-description typo-subtitle-2">
+              {{ t('objects.directory.users.userStatusHint') }}
+            </p>
+            <wt-switcher
+              :disabled="disableUserStatusInput"
+              :label="userStatusView.label"
+              :model-value="!modelValue.deactivated"
+              controlled
+              @update:model-value="toggleUserStatus"
+            />
+          </div>
         </wt-card>
 
-        <wt-card>
-          <logout-action
-            :id="modelValue.id"
-            :disabled="!isActiveLogout"
-            wide
-          />
-        </wt-card>
       </div>
+
+      <wt-card>
+        <logout-action
+          :id="modelValue.id"
+          :disabled="!isActiveLogout"
+          wide
+        />
+      </wt-card>
+
+      <wt-card v-if="isDisplayQRCode">
+        <qrcode-two-factor-auth :url="modelValue.totpUrl" />
+      </wt-card>
     </div>
 
     <confirmation-popup
@@ -160,16 +185,36 @@
       @close="isReplaceConfirmShown = false"
       @confirm="confirmReplaceDevices"
     />
+
+    <confirmation-popup
+      v-bind="userStatusView.confirmation"
+      :loading="isUserStatusSaving"
+      :shown="isUserStatusConfirmShown"
+      @close="isUserStatusConfirmShown = false"
+      @confirm="confirmUserStatusChange"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { DevicesAPI, LicenseAPI, RolesAPI } from '@webitel/api-services/api';
+import {
+	DevicesAPI,
+	LicenseAPI,
+	RolesAPI,
+	UsersAPI,
+} from '@webitel/api-services/api';
+import { UserStatus } from '@webitel/api-services/enums';
 import type { ApiLicenseV1 } from '@webitel/api-services/gen/models';
 import type { UserCard } from '@webitel/api-services/validations';
 import type { CardValidationFields } from '@webitel/ui-datalist/card';
-import { IconColor, PasswordAction, WtObject } from '@webitel/ui-sdk/enums';
+import {
+	ButtonColor,
+	IconColor,
+	PasswordAction,
+	WtObject,
+} from '@webitel/ui-sdk/enums';
 import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
+import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ConfirmationPopup from '../../../../../app/components/confirmation-popup.vue';
@@ -177,6 +222,7 @@ import LogoutAction from '../../../../../app/components/logout-action.vue';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import { useUserinfoStore } from '../../../../userinfo/stores/userinfoStore';
+import { useUsersCardStore } from '../stores/card/usersCardStore';
 import QrcodeTwoFactorAuth from './_internals/qrcode-two-factor-auth.vue';
 
 const modelValue = defineModel<UserCard>({
@@ -190,6 +236,7 @@ defineProps<{
 const { t } = useI18n();
 
 const userinfoStore = useUserinfoStore();
+const { userId } = storeToRefs(userinfoStore);
 const { hasSpecialGlobalActionAccess } = userinfoStore;
 
 const { disableUserInput, hasCreateAccess, hasUpdateAccess, hasDeleteAccess } =
@@ -202,7 +249,44 @@ const { hasReadAccess: hasRolesReadAccess } = useUserAccessControl(
 	WtObject.Role,
 );
 
+const usersCardStore = useUsersCardStore();
+
+const disableUserCardInput = computed(
+	() =>
+		disableUserInput.value ||
+		(!!modelValue.value.id && !!modelValue.value.deactivated),
+);
+
+const disableUserStatusInput = computed(
+	() =>
+		disableUserInput.value ||
+		(!!modelValue.value.id &&
+			String(userId.value) === String(modelValue.value.id)),
+);
+
 const isReplaceConfirmShown = ref(false);
+const isUserStatusConfirmShown = ref(false);
+const isUserStatusSaving = ref(false);
+
+const userStatusView = computed(() =>
+	modelValue.value.deactivated
+		? {
+				label: t(`objects.userStatus.${UserStatus.Deactivated}`),
+				confirmation: {
+					title: t('objects.directory.users.confirmActivationTitle'),
+					description: t('objects.directory.users.confirmActivation'),
+					confirmColor: ButtonColor.PRIMARY,
+				},
+			}
+		: {
+				label: t(`objects.userStatus.${UserStatus.Active}`),
+				confirmation: {
+					title: t('objects.directory.users.confirmDeactivationTitle'),
+					description: t('objects.directory.users.confirmDeactivation'),
+					confirmColor: ButtonColor.ERROR,
+				},
+			},
+);
 
 const isDisplayQRCode = computed(
 	() =>
@@ -218,7 +302,7 @@ const isActiveLogout = computed(
 
 const isDevicesInputDisabled = computed(
 	() =>
-		disableUserInput.value ||
+		disableUserCardInput.value ||
 		!!modelValue.value.generateDevice ||
 		!hasDevicesReadAccess.value,
 );
@@ -298,6 +382,31 @@ const toggleGenerateDevice = (value: boolean) => {
 	modelValue.value.generateDevice = value;
 };
 
+const toggleUserStatus = (isActive: boolean) => {
+	if (!modelValue.value.id) {
+		modelValue.value.deactivated = !isActive;
+		return;
+	}
+
+	isUserStatusConfirmShown.value = true;
+};
+
+const confirmUserStatusChange = async () => {
+	isUserStatusSaving.value = true;
+	try {
+		await UsersAPI.setUserDeactivated({
+			id: modelValue.value.id,
+			deactivated: !modelValue.value.deactivated,
+		});
+		await usersCardStore.initialize({
+			itemId: modelValue.value.id,
+		});
+	} finally {
+		isUserStatusSaving.value = false;
+		isUserStatusConfirmShown.value = false;
+	}
+};
+
 const confirmReplaceDevices = () => {
 	modelValue.value.device = {};
 	modelValue.value.devices = [];
@@ -324,6 +433,7 @@ const confirmReplaceDevices = () => {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+  grid-row: span 2;
 }
 
 .opened-user-general__card-content {
@@ -349,7 +459,7 @@ const confirmReplaceDevices = () => {
 
   .opened-user-general__grid > :nth-child(3) {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
   }
 }
 

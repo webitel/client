@@ -12,8 +12,8 @@
       <div class="table-title__actions-wrap">
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
-          :disabled:add="disableUserInput || !agentId"
-          :disabled:delete="disableUserInput || !selected.length"
+          :disabled:add="disableAgentCardInput || !agentId"
+          :disabled:delete="disableAgentCardInput || !selected.length"
           @click:add="open"
           @click:refresh="loadDataList"
           @click:delete="deleteEls(selected)"
@@ -43,7 +43,7 @@
       <wt-table
         v-show="dataList.length && !isLoading"
         :data="dataList"
-        :grid-actions="!disableUserInput"
+        :grid-actions="!disableAgentCardInput"
         :headers="shownHeaders"
         :selected="selected"
         reorderable-columns
@@ -118,7 +118,10 @@ const { disableUserInput } = useUserAccessControl({
 });
 
 const agentsCardStore = useAgentsCardStore();
-const { itemId: agentId } = storeToRefs(agentsCardStore);
+const { itemId: agentId, originalItemInstance } = storeToRefs(agentsCardStore);
+const disableAgentCardInput = computed(
+	() => disableUserInput.value || !!originalItemInstance.value?.userDeactivated,
+);
 
 const agentSubordinatesDatalistStore = useNestedTableList({
 	useTableStore: useAgentSubordinatesDatalistStore,

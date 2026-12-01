@@ -2,7 +2,7 @@
   <wt-editable-list
     v-model:model-value="modelValue.variables"
     :create-row="createVariable"
-    :disabled="disableUserInput"
+    :disabled="disableUserCardInput"
     :headers="headers"
   >
     <template #title>
@@ -13,7 +13,7 @@
     <template #key="{ item, index }">
       <wt-input-text
         v-model:model-value="item.key"
-        :disabled="disableUserInput"
+        :disabled="disableUserCardInput"
         :placeholder="t('objects.directory.users.varKey')"
         :regle-validation="validationFields?.variables?.$each?.[index]?.$fields?.key"
         @update:model-value="touchVariable(index)"
@@ -22,7 +22,7 @@
     <template #value="{ item, index }">
       <wt-input-text
         v-model:model-value="item.value"
-        :disabled="disableUserInput"
+        :disabled="disableUserCardInput"
         :placeholder="t('objects.directory.users.varVal')"
         :regle-validation="validationFields?.variables?.$each?.[index]?.$fields?.value"
         @update:model-value="touchVariable(index)"
@@ -49,6 +49,11 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const { disableUserInput } = useUserAccessControl();
+const disableUserCardInput = computed(
+	() =>
+		disableUserInput.value ||
+		(!!modelValue.value.id && !!modelValue.value.deactivated),
+);
 
 const headers = computed(() => [
 	{

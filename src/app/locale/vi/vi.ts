@@ -263,6 +263,14 @@ export default {
 					'Hành động này sẽ tự động tạo một thiết bị mới cho người dùng này.',
 				deviceWasGenerated: 'Thiết bị đã được tạo',
 				deviceGenerationConfirmTitle: 'Xác nhận tạo thiết bị',
+				userStatusHint:
+					'Người dùng đã bị vô hiệu hóa không thể đăng nhập vào hệ thống.',
+				confirmDeactivationTitle: 'Xác nhận vô hiệu hóa',
+				confirmDeactivation:
+					'Người dùng này sẽ bị đăng xuất khỏi hệ thống và mọi phiên đang hoạt động sẽ bị kết thúc. Nhân viên liên kết sẽ được chuyển sang trạng thái ngoại tuyến và bị xóa khỏi các hàng đợi. Không thể gán người dùng này cho các yêu cầu, nhiệm vụ hoặc tương tác mới. Dữ liệu và báo cáo trước đây sẽ được giữ lại. Tiếp tục?',
+				confirmActivationTitle: 'Xác nhận kích hoạt',
+				confirmActivation:
+					'Người dùng này sẽ lấy lại quyền truy cập vào hệ thống và có thể đăng nhập. Nhân viên liên kết có thể được chuyển sang trạng thái trực tuyến và được đưa vào định tuyến hàng đợi. Giờ đây có thể gán người dùng này cho các yêu cầu, nhiệm vụ và tương tác mới. Tiếp tục?',
 				generateDeviceConfirmation:
 					'Các thiết bị hiện tại sẽ được thay thế bằng thiết bị được tạo. Tiếp tục?',
 				authorizationSecurity: 'Ủy quyền và bảo mật',

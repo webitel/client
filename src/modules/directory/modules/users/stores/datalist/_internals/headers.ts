@@ -1,5 +1,8 @@
 import type { DatalistTableHeader } from '@webitel/ui-datalist';
+import { FilterOption } from '@webitel/ui-datalist/filters';
 import { SortSymbols } from '@webitel/ui-sdk/src/scripts/sortQueryAdapters';
+
+import { filterConfigs } from '../../../configs/filtersOptions';
 
 export const headers: DatalistTableHeader[] = [
 	{
@@ -38,5 +41,13 @@ export const headers: DatalistTableHeader[] = [
 		field: 'dnd',
 		show: true,
 		sort: SortSymbols.NONE,
+	},
+	{
+		value: 'userStatus',
+		locale: 'objects.userStatus.userStatus',
+		field: 'deleted_at',
+		show: true,
+		sort: SortSymbols.NONE,
+		filter: filterConfigs[FilterOption.UserStatus],
 	},
 ];

@@ -12,8 +12,8 @@
       <div class="table-title__actions-wrap">
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
-          :disabled:add="disableUserInput || !agentId"
-          :disabled:delete="disableUserInput || !selected.length"
+          :disabled:add="disableAgentCardInput || !agentId"
+          :disabled:delete="disableAgentCardInput || !selected.length"
           @click:add="open"
           @click:refresh="loadDataList"
           @click:delete="deleteEls(selected)"
@@ -69,7 +69,7 @@
         </template>
         <template #state="{ item, index }">
           <wt-switcher
-            :disabled="disableUserInput"
+            :disabled="disableAgentCardInput"
             :model-value="item.enabled"
             @update:model-value="
               patchItemProperty({ index, path: 'enabled', value: $event })
@@ -78,12 +78,12 @@
         </template>
         <template #actions="{ item }">
           <wt-icon-action
-            :disabled="disableUserInput"
+            :disabled="disableAgentCardInput"
             action="edit"
             @click="open(item.id)"
           />
           <wt-icon-action
-            :disabled="disableUserInput"
+            :disabled="disableAgentCardInput"
             action="delete"
             @click="deleteEls([item])"
           />
@@ -125,7 +125,10 @@ const { disableUserInput } = useUserAccessControl({
 });
 
 const agentsCardStore = useAgentsCardStore();
-const { itemId: agentId } = storeToRefs(agentsCardStore);
+const { itemId: agentId, originalItemInstance } = storeToRefs(agentsCardStore);
+const disableAgentCardInput = computed(
+	() => disableUserInput.value || !!originalItemInstance.value?.userDeactivated,
+);
 
 const agentSkillsDatalistStore = useNestedTableList({
 	useTableStore: useAgentSkillsDatalistStore,

@@ -264,6 +264,14 @@ export default {
 					'Ta akcja automatycznie utworzy nowe urządzenie dla tego użytkownika.',
 				deviceWasGenerated: 'Urządzenie zostało wygenerowane',
 				deviceGenerationConfirmTitle: 'Potwierdź generowanie urządzenia',
+				userStatusHint:
+					'Dezaktywowani użytkownicy nie mogą zalogować się do systemu.',
+				confirmDeactivationTitle: 'Potwierdź dezaktywację',
+				confirmDeactivation:
+					'Ten użytkownik zostanie wylogowany z systemu, a wszystkie aktywne sesje zostaną zakończone. Powiązany agent zostanie przełączony w stan offline i usunięty z kolejek. Tego użytkownika nie będzie można przypisywać do nowych zgłoszeń, zadań ani interakcji. Wcześniejsze dane i raporty zostaną zachowane. Kontynuować?',
+				confirmActivationTitle: 'Potwierdź aktywację',
+				confirmActivation:
+					'Ten użytkownik odzyska dostęp do systemu i będzie mógł się zalogować. Powiązanego agenta będzie można przełączyć w stan online i uwzględnić w routingu kolejek. Tego użytkownika można teraz przypisywać do nowych zgłoszeń, zadań i interakcji. Kontynuować?',
 				generateDeviceConfirmation:
 					'Bieżące urządzenia zostaną zastąpione wygenerowanym. Kontynuować?',
 				authorizationSecurity: 'Autoryzacja i bezpieczeństwo',

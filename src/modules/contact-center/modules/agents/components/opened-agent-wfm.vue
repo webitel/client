@@ -8,7 +8,7 @@
 
     <div class="opened-card-input-grid opened-card-input-grid--1-col opened-card-input-grid--w50">
       <wt-single-select
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.ccenter.agents.workingConditions')"
         :search-method="WorkingConditionsAPI.getLookup"
         v-model:model-value="modelValue.workingCondition"
@@ -16,7 +16,7 @@
         required
       />
       <wt-single-select
-        :disabled="disableUserInput"
+        :disabled="disableAgentCardInput"
         :label="t('objects.ccenter.agents.pauseTemplate')"
         :search-method="PauseTemplatesAPI.getLookup"
         v-model:model-value="modelValue.pauseTemplate"
@@ -31,6 +31,7 @@ import {
 	WorkingConditionsAPI,
 } from '@webitel/api-services/api';
 import type { CardValidationFields } from '@webitel/ui-datalist/card';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
@@ -47,4 +48,7 @@ defineProps<{
 const { t } = useI18n();
 
 const { disableUserInput } = useUserAccessControl();
+const disableAgentCardInput = computed(
+	() => disableUserInput.value || !!modelValue.value.userDeactivated,
+);
 </script>
