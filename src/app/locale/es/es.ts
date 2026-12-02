@@ -264,6 +264,14 @@ export default {
 					'Esta acción creará automáticamente un nuevo dispositivo para este usuario.',
 				deviceWasGenerated: 'El dispositivo fue generado',
 				deviceGenerationConfirmTitle: 'Confirmar generación de dispositivo',
+				userStatusHint:
+					'Los usuarios desactivados no pueden iniciar sesión en el sistema.',
+				confirmDeactivationTitle: 'Confirmar desactivación',
+				confirmDeactivation:
+					'Se cerrará la sesión de este usuario en el sistema y se finalizarán todas las sesiones activas. El agente vinculado pasará a estado desconectado y se eliminará de las colas. Este usuario no podrá ser asignado a nuevos casos, tareas o interacciones. Los datos y los informes anteriores se conservarán. ¿Continuar?',
+				confirmActivationTitle: 'Confirmar activación',
+				confirmActivation:
+					'Este usuario recuperará el acceso al sistema y podrá iniciar sesión. El agente vinculado podrá pasar a estado conectado e incluirse en el enrutamiento de colas. Ahora este usuario puede ser asignado a nuevos casos, tareas e interacciones. ¿Continuar?',
 				generateDeviceConfirmation:
 					'Los dispositivos actuales serán reemplazados por el generado. ¿Continuar?',
 				authorizationSecurity: 'Autorización y seguridad',

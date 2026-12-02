@@ -261,6 +261,13 @@ export default {
 					'This action will create a new device for this user automatically.',
 				deviceWasGenerated: 'Device was generated',
 				deviceGenerationConfirmTitle: 'Confirm device generation',
+				userStatusHint: 'Deactivated users cannot log in to the system.',
+				confirmDeactivationTitle: 'Confirm deactivation',
+				confirmDeactivation:
+					'This user will be logged out of the system, and any active sessions will be terminated. The linked agent will be set to offline and removed from queues. This user cannot be assigned to new cases, tasks, or interactions. Previous data and reporting will remain saved. Proceed?',
+				confirmActivationTitle: 'Confirm activation',
+				confirmActivation:
+					'This user will regain access to the system and will be able to log in. The linked agent can be set to online and included in queue routing. This user can now be assigned to new cases, tasks, and interactions. Proceed?',
 				generateDeviceConfirmation:
 					'Current devices will be replaced with generated. Proceed?',
 				authorizationSecurity: 'Authorization and security',

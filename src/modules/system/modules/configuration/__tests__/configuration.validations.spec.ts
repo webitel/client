@@ -91,6 +91,34 @@ describe('configurationSchema', () => {
 		).toEqual([]);
 	});
 
+	it.each([
+		EngineSystemSettingName.AutoDeactivationPeriod,
+		EngineSystemSettingName.AutoDeletionPeriod,
+	])('accepts only whole days >= 0 for %s', (name) => {
+		expect(
+			issuePaths({
+				name,
+				value: 0,
+			}),
+		).toEqual([]);
+		expect(
+			issuePaths({
+				name,
+				value: -1,
+			}),
+		).toEqual([
+			'value',
+		]);
+		expect(
+			issuePaths({
+				name,
+				value: 1.5,
+			}),
+		).toEqual([
+			'value',
+		]);
+	});
+
 	it('edits an unmapped parameter as a required string', () => {
 		expect(
 			issuePaths({

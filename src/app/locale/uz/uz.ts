@@ -265,6 +265,14 @@ export default {
 					'Bu amal ushbu foydalanuvchi uchun avtomatik ravishda yangi qurilma yaratadi.',
 				deviceWasGenerated: 'Qurilma yaratildi',
 				deviceGenerationConfirmTitle: 'Qurilma yaratishni tasdiqlash',
+				userStatusHint:
+					'Faolsizlantirilgan foydalanuvchilar tizimga kira olmaydi.',
+				confirmDeactivationTitle: 'Faolsizlantirishni tasdiqlash',
+				confirmDeactivation:
+					"Bu foydalanuvchi tizimdan chiqariladi va barcha faol seanslar yakunlanadi. Bog'langan operator oflayn holatga o'tkaziladi va navbatlardan olib tashlanadi. Bu foydalanuvchini yangi murojaatlar, vazifalar yoki o'zaro aloqalarga tayinlab bo'lmaydi. Oldingi ma'lumotlar va hisobotlar saqlanib qoladi. Davom etilsinmi?",
+				confirmActivationTitle: 'Faollashtirishni tasdiqlash',
+				confirmActivation:
+					"Bu foydalanuvchi tizimga qayta kirish huquqini oladi va tizimga kira oladi. Bog'langan operatorni onlayn holatga o'tkazish va navbatlar marshrutlashiga qo'shish mumkin bo'ladi. Endi bu foydalanuvchini yangi murojaatlar, vazifalar va o'zaro aloqalarga tayinlash mumkin. Davom etilsinmi?",
 				generateDeviceConfirmation:
 					'Joriy qurilmalar yaratilgan qurilma bilan almashtiriladi. Davom etasizmi?',
 				authorizationSecurity: 'Avtorizatsiya va xavfsizlik',

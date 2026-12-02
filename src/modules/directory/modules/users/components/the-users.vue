@@ -1,6 +1,6 @@
 <template>
   <wt-page-wrapper
-    :actions-panel="false"
+    :actions-panel="isFiltersPanelShown"
     class="table-page"
   >
     <template #header>
@@ -10,6 +10,10 @@
       >
         <wt-breadcrumb :path="path" />
       </wt-page-header>
+    </template>
+
+    <template #actions-panel>
+      <users-filters-panel />
     </template>
 
     <template #main>
@@ -47,6 +51,7 @@
           <wt-action-bar
             :include="[
               IconAction.REFRESH,
+              IconAction.FILTERS,
               IconAction.DELETE,
               IconAction.UPLOAD,
               IconAction.LOGOUT,
@@ -55,6 +60,7 @@
             :disabled:delete="!hasDeleteAccess || !selected.length"
             @click:logout="isLogoutConfirmationPopup = true"
             @click:refresh="loadDataList"
+            @click:filters="isFiltersPanelShown = !isFiltersPanelShown"
             @click:delete="
               askDeleteConfirmation({
                 deleted: selected,
@@ -62,6 +68,14 @@
               })
             "
           >
+            <template #filters="{ action, onClick }">
+              <wt-badge>
+                <wt-icon-action
+                  :action="action"
+                  @click="onClick"
+                />
+              </wt-badge>
+            </template>
             <template #search-bar>
               <dynamic-filter-search
                 :filters-manager="filtersManager"
@@ -121,6 +135,9 @@
             <template #status="{ item }">
               <user-status-chips :presence="item.presence" />
             </template>
+            <template #userStatus="{ item }">
+              {{ getUserStatusText(item.deactivated) }}
+            </template>
             <template #username="{ item }">
               {{ item.username }}
             </template>
@@ -133,6 +150,9 @@
                 :model-value="isDnd(item)"
                 @update:model-value="setDnd(item, $event)"
               />
+            </template>
+            <template #column-filter="scope">
+              <users-column-filter v-bind="scope" />
             </template>
             <template #actions="{ item }">
               <wt-icon-action
@@ -170,9 +190,12 @@
 
 <script setup lang="ts">
 import { UsersAPI } from '@webitel/api-services/api';
-import { UserPresenceStatus } from '@webitel/api-services/enums';
+import { UserPresenceStatus, UserStatus } from '@webitel/api-services/enums';
 import type { ApiUser } from '@webitel/api-services/gen/models';
-import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
+import {
+	DynamicFilterSearchComponent as DynamicFilterSearch,
+	FilterOption,
+} from '@webitel/ui-datalist/filters';
 import WtUploadFileIconBtn from '@webitel/ui-sdk/components/on-demand/wt-upload-file-icon-btn/wt-upload-file-icon-btn.vue';
 import {
 	type ImportRunner,
@@ -190,9 +213,12 @@ import ConfirmationPopup from '../../../../../app/components/confirmation-popup.
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import { useUserinfoStore } from '../../../../userinfo/stores/userinfoStore';
+import { defaultUserStatusFilter } from '../configs/filtersOptions';
 import { useUsersDatalistStore } from '../stores/datalist/usersDatalistStore';
 import UserStatusChips from './_internals/user-status-chips.vue';
 import UploadPopup from './upload-users-popup.vue';
+import UsersColumnFilter from './users-column-filter.vue';
+import UsersFiltersPanel from './users-filters-panel.vue';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -227,11 +253,22 @@ const {
 	columnResize,
 	columnReorder,
 	deleteEls,
+	hasFilter,
 	addFilter,
 	updateFilter,
 	deleteFilter,
 } = tableStore;
 
+const isFiltersPanelShown = ref(false);
+
+const getUserStatusText = (isDeactivated?: boolean) =>
+	t(
+		`objects.userStatus.${isDeactivated ? UserStatus.Deactivated : UserStatus.Active}`,
+	);
+
+if (!hasFilter(FilterOption.UserStatus)) {
+	addFilter(defaultUserStatusFilter());
+}
 initialize();
 
 const {

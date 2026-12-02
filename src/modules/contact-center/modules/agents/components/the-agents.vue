@@ -1,6 +1,6 @@
 <template>
   <wt-page-wrapper
-    :actions-panel="false"
+    :actions-panel="isFiltersPanelShown"
     class="agents table-page"
   >
     <template #header>
@@ -10,6 +10,10 @@
       >
         <wt-breadcrumb :path="path" />
       </wt-page-header>
+    </template>
+
+    <template #actions-panel>
+      <agents-filters-panel />
     </template>
 
     <template #main>
@@ -30,11 +34,13 @@
           <wt-action-bar
             :include="[
               IconAction.REFRESH,
+              IconAction.FILTERS,
               IconAction.DELETE,
               IconAction.COLUMNS,
             ]"
             :disabled:delete="!hasDeleteAccess || !selected.length"
             @click:refresh="loadDataList"
+            @click:filters="isFiltersPanelShown = !isFiltersPanelShown"
             @click:delete="
               askDeleteConfirmation({
                 deleted: selected,
@@ -42,6 +48,14 @@
               })
             "
           >
+            <template #filters="{ action, onClick }">
+              <wt-badge>
+                <wt-icon-action
+                  :action="action"
+                  @click="onClick"
+                />
+              </wt-badge>
+            </template>
             <template #search-bar>
               <dynamic-filter-search
                 :filters-manager="filtersManager"
@@ -104,6 +118,9 @@
             <template #time="{ item }">
               {{ item.statusDuration }}
             </template>
+            <template #userStatus="{ item }">
+              {{ getUserStatusText(item.userDeactivated) }}
+            </template>
             <template #team="{ item }">
               <wt-item-link
                 v-if="item.team"
@@ -115,6 +132,9 @@
               >
                 {{ item.team.name }}
               </wt-item-link>
+            </template>
+            <template #column-filter="scope">
+              <agents-column-filter v-bind="scope" />
             </template>
             <template #actions="{ item }">
               <wt-icon-action
@@ -155,24 +175,31 @@
 </template>
 
 <script setup lang="ts">
+import { UserStatus } from '@webitel/api-services/enums';
 import type { EngineAgent } from '@webitel/api-services/gen/models';
-import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
+import {
+	DynamicFilterSearchComponent as DynamicFilterSearch,
+	FilterOption,
+} from '@webitel/ui-datalist/filters';
 import { IconAction } from '@webitel/ui-sdk/enums';
 import { snakeToCamel } from '@webitel/ui-sdk/scripts';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { storeToRefs } from 'pinia';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import { useAgentStatusIndicator } from '../composables/useAgentStatusIndicator';
+import { defaultUserStatusFilter } from '../configs/filtersOptions';
 import AgentsRouteNames from '../router/_internals/AgentsRouteNames.enum';
 import { useAgentsDatalistStore } from '../stores/datalist/agentsDatalistStore';
 import HistoryPopup from './agent-history-popup.vue';
+import AgentsColumnFilter from './agents-column-filter.vue';
+import AgentsFiltersPanel from './agents-filters-panel.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -208,11 +235,22 @@ const {
 	columnReorder,
 	updateShownHeaders,
 	deleteEls,
+	hasFilter,
 	addFilter,
 	updateFilter,
 	deleteFilter,
 } = tableStore;
 
+const isFiltersPanelShown = ref(false);
+
+const getUserStatusText = (isDeactivated?: boolean) =>
+	t(
+		`objects.userStatus.${isDeactivated ? UserStatus.Deactivated : UserStatus.Active}`,
+	);
+
+if (!hasFilter(FilterOption.UserStatus)) {
+	addFilter(defaultUserStatusFilter());
+}
 initialize();
 
 const {

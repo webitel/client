@@ -8,21 +8,21 @@
     <div class="opened-card-input-grid">
       <wt-input-text
         v-model:model-value="modelValue.email"
-        :disabled="disableUserInput"
+        :disabled="disableUserCardInput"
         :label="t('objects.email')"
         :regle-validation="validationFields?.email"
       />
 
       <wt-single-select
         v-model:model-value="modelValue.contact"
-        :disabled="disableUserInput || !hasContactsReadAccess"
+        :disabled="disableUserCardInput || !hasContactsReadAccess"
         :label="t('vocabulary.contact', 1)"
         :search-method="ContactsAPI.getLookup"
       />
 
       <wt-input-text
         v-model:model-value="modelValue.chatName"
-        :disabled="disableUserInput"
+        :disabled="disableUserCardInput"
         :label="t('objects.directory.users.chatName')"
         :regle-validation="validationFields?.chatName"
       />
@@ -38,6 +38,7 @@ import { WtObject } from '@webitel/ui-sdk/enums';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
+import { useDisableUserCardInput } from '../composables/useDisableUserCardInput';
 
 const modelValue = defineModel<UserCard>({
 	required: true,
@@ -49,7 +50,7 @@ defineProps<{
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl(WtObject.User);
+const { disableUserCardInput } = useDisableUserCardInput(WtObject.User);
 const { hasReadAccess: hasContactsReadAccess } = useUserAccessControl(
 	WtObject.Contact,
 );

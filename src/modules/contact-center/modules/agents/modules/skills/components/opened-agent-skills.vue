@@ -12,8 +12,8 @@
       <div class="table-title__actions-wrap">
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
-          :disabled:add="disableUserInput || !agentId"
-          :disabled:delete="disableUserInput || !selected.length"
+          :disabled:add="disableAgentCardInput || !agentId"
+          :disabled:delete="disableAgentCardInput || !selected.length"
           @click:add="open"
           @click:refresh="loadDataList"
           @click:delete="deleteEls(selected)"
@@ -69,7 +69,7 @@
         </template>
         <template #state="{ item, index }">
           <wt-switcher
-            :disabled="disableUserInput"
+            :disabled="disableAgentCardInput"
             :model-value="item.enabled"
             @update:model-value="
               patchItemProperty({ index, path: 'enabled', value: $event })
@@ -78,12 +78,12 @@
         </template>
         <template #actions="{ item }">
           <wt-icon-action
-            :disabled="disableUserInput"
+            :disabled="disableAgentCardInput"
             action="edit"
             @click="open(item.id)"
           />
           <wt-icon-action
-            :disabled="disableUserInput"
+            :disabled="disableAgentCardInput"
             action="delete"
             @click="deleteEls([item])"
           />
@@ -112,15 +112,15 @@ import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../../../app/router/_internals/RouteNames.enum';
+import { useDisableAgentCardInput } from '../../../composables/useDisableAgentCardInput';
 import { useAgentsCardStore } from '../../../stores/card/agentsCardStore';
 import { useAgentSkillsDatalistStore } from '../stores/datalist/agentSkillsDatalistStore';
 import SkillPopup from './opened-agent-skills-popup.vue';
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl({
+const { disableAgentCardInput } = useDisableAgentCardInput({
 	useUpdateAccessAsAllMutableChecksSource: true,
 });
 

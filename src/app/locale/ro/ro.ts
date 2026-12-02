@@ -265,6 +265,14 @@ export default {
 					'Această acțiune va crea automat un nou dispozitiv pentru acest utilizator.',
 				deviceWasGenerated: 'Dispozitivul a fost generat',
 				deviceGenerationConfirmTitle: 'Confirmați generarea dispozitivului',
+				userStatusHint:
+					'Utilizatorii dezactivați nu se pot autentifica în sistem.',
+				confirmDeactivationTitle: 'Confirmați dezactivarea',
+				confirmDeactivation:
+					'Acest utilizator va fi deconectat din sistem, iar toate sesiunile active vor fi încheiate. Agentul asociat va fi trecut în starea offline și eliminat din cozi. Acest utilizator nu va putea fi atribuit unor cazuri, sarcini sau interacțiuni noi. Datele și rapoartele anterioare vor fi păstrate. Continuați?',
+				confirmActivationTitle: 'Confirmați activarea',
+				confirmActivation:
+					'Acest utilizator își va recăpăta accesul la sistem și se va putea autentifica. Agentul asociat poate fi trecut în starea online și inclus în rutarea cozilor. Acest utilizator poate fi acum atribuit unor cazuri, sarcini și interacțiuni noi. Continuați?',
 				generateDeviceConfirmation:
 					'Dispozitivele curente vor fi înlocuite cu cel generat. Continuați?',
 				authorizationSecurity: 'Autorizare și securitate',

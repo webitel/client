@@ -217,6 +217,16 @@ const parameterDescriptors: {
 		defaultValue: 60,
 		valueSchema: z.number().min(1),
 	},
+	[EngineSystemSettingName.AutoDeactivationPeriod]: {
+		type: ConfigurationValueType.Number,
+		defaultValue: 180,
+		valueSchema: z.number().int().min(0),
+	},
+	[EngineSystemSettingName.AutoDeletionPeriod]: {
+		type: ConfigurationValueType.Number,
+		defaultValue: 365,
+		valueSchema: z.number().int().min(0),
+	},
 };
 
 // parameters the backend already exposes but the frontend hasn't mapped yet

@@ -12,8 +12,8 @@
       <div class="table-title__actions-wrap">
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
-          :disabled:add="disableUserInput || !agentId"
-          :disabled:delete="disableUserInput || !selected.length"
+          :disabled:add="disableAgentCardInput || !agentId"
+          :disabled:delete="disableAgentCardInput || !selected.length"
           @click:add="open"
           @click:refresh="loadDataList"
           @click:delete="deleteEls(selected)"
@@ -43,7 +43,7 @@
       <wt-table
         v-show="dataList.length && !isLoading"
         :data="dataList"
-        :grid-actions="!disableUserInput"
+        :grid-actions="!disableAgentCardInput"
         :headers="shownHeaders"
         :selected="selected"
         reorderable-columns
@@ -105,15 +105,15 @@ import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../../../app/router/_internals/RouteNames.enum';
+import { useDisableAgentCardInput } from '../../../composables/useDisableAgentCardInput';
 import { useAgentsCardStore } from '../../../stores/card/agentsCardStore';
 import { useAgentSubordinatesDatalistStore } from '../stores/datalist/agentSubordinatesDatalistStore';
 import SubordinatePopup from './opened-agent-subordinates-popup.vue';
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl({
+const { disableAgentCardInput } = useDisableAgentCardInput({
 	useUpdateAccessAsAllMutableChecksSource: true,
 });
 
