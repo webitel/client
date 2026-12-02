@@ -112,23 +112,20 @@ import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../../../app/router/_internals/RouteNames.enum';
+import { useDisableAgentCardInput } from '../../../composables/useDisableAgentCardInput';
 import { useAgentsCardStore } from '../../../stores/card/agentsCardStore';
 import { useAgentSkillsDatalistStore } from '../stores/datalist/agentSkillsDatalistStore';
 import SkillPopup from './opened-agent-skills-popup.vue';
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl({
+const { disableAgentCardInput } = useDisableAgentCardInput({
 	useUpdateAccessAsAllMutableChecksSource: true,
 });
 
 const agentsCardStore = useAgentsCardStore();
-const { itemId: agentId, originalItemInstance } = storeToRefs(agentsCardStore);
-const disableAgentCardInput = computed(
-	() => disableUserInput.value || !!originalItemInstance.value?.userDeactivated,
-);
+const { itemId: agentId } = storeToRefs(agentsCardStore);
 
 const agentSkillsDatalistStore = useNestedTableList({
 	useTableStore: useAgentSkillsDatalistStore,

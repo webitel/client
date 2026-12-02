@@ -214,14 +214,16 @@ import {
 	WtObject,
 } from '@webitel/ui-sdk/enums';
 import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
+import { isEqual } from 'lodash-es';
 import { storeToRefs } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, toRaw } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ConfirmationPopup from '../../../../../app/components/confirmation-popup.vue';
 import LogoutAction from '../../../../../app/components/logout-action.vue';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import { useUserinfoStore } from '../../../../userinfo/stores/userinfoStore';
+import { useDisableUserCardInput } from '../composables/useDisableUserCardInput';
 import { useUsersCardStore } from '../stores/card/usersCardStore';
 import QrcodeTwoFactorAuth from './_internals/qrcode-two-factor-auth.vue';
 
@@ -250,12 +252,9 @@ const { hasReadAccess: hasRolesReadAccess } = useUserAccessControl(
 );
 
 const usersCardStore = useUsersCardStore();
+const { originalItemInstance } = storeToRefs(usersCardStore);
 
-const disableUserCardInput = computed(
-	() =>
-		disableUserInput.value ||
-		(!!modelValue.value.id && !!modelValue.value.deactivated),
-);
+const { disableUserCardInput } = useDisableUserCardInput(WtObject.User);
 
 const disableUserStatusInput = computed(
 	() =>
@@ -391,16 +390,39 @@ const toggleUserStatus = (isActive: boolean) => {
 	isUserStatusConfirmShown.value = true;
 };
 
+/**
+ * [Claude] Applies the saved status to the card without reloading it,
+ * so unsaved edits in other fields are kept.
+ */
+const applyUserStatus = (deactivated: boolean) => {
+	const hasUnsavedEdits = !isEqual(
+		toRaw(modelValue.value),
+		toRaw(originalItemInstance.value),
+	);
+
+	if (!hasUnsavedEdits) {
+		// [Claude] a new original object is copied into the draft, and the card stays clean
+		originalItemInstance.value = {
+			...originalItemInstance.value,
+			deactivated,
+		};
+		return;
+	}
+
+	// [Claude] in place: a new original object would overwrite the draft and drop the edits
+	(originalItemInstance.value as UserCard).deactivated = deactivated;
+	modelValue.value.deactivated = deactivated;
+};
+
 const confirmUserStatusChange = async () => {
+	const deactivated = !modelValue.value.deactivated;
 	isUserStatusSaving.value = true;
 	try {
 		await UsersAPI.setUserDeactivated({
 			id: modelValue.value.id,
-			deactivated: !modelValue.value.deactivated,
+			deactivated,
 		});
-		await usersCardStore.initialize({
-			itemId: modelValue.value.id,
-		});
+		applyUserStatus(deactivated);
 	} finally {
 		isUserStatusSaving.value = false;
 		isUserStatusConfirmShown.value = false;

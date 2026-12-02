@@ -35,10 +35,10 @@ import { ContactsAPI } from '@webitel/api-services/api';
 import type { UserCard } from '@webitel/api-services/validations';
 import type { CardValidationFields } from '@webitel/ui-datalist/card';
 import { WtObject } from '@webitel/ui-sdk/enums';
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
+import { useDisableUserCardInput } from '../composables/useDisableUserCardInput';
 
 const modelValue = defineModel<UserCard>({
 	required: true,
@@ -50,12 +50,7 @@ defineProps<{
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl(WtObject.User);
-const disableUserCardInput = computed(
-	() =>
-		disableUserInput.value ||
-		(!!modelValue.value.id && !!modelValue.value.deactivated),
-);
+const { disableUserCardInput } = useDisableUserCardInput(WtObject.User);
 const { hasReadAccess: hasContactsReadAccess } = useUserAccessControl(
 	WtObject.Contact,
 );

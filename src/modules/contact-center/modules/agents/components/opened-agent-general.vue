@@ -113,6 +113,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
+import { useDisableAgentCardInput } from '../composables/useDisableAgentCardInput';
 
 const modelValue = defineModel<EngineAgent>({
 	required: true,
@@ -124,10 +125,7 @@ defineProps<{
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl();
-const disableAgentCardInput = computed(
-	() => disableUserInput.value || !!modelValue.value.userDeactivated,
-);
+const { disableAgentCardInput } = useDisableAgentCardInput();
 const { hasReadAccess: hasUserReadAccess } = useUserAccessControl(
 	WtObject.User,
 );

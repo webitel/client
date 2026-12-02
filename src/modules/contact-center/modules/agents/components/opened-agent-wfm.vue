@@ -31,10 +31,9 @@ import {
 	WorkingConditionsAPI,
 } from '@webitel/api-services/api';
 import type { CardValidationFields } from '@webitel/ui-datalist/card';
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
+import { useDisableAgentCardInput } from '../composables/useDisableAgentCardInput';
 import type { AgentCard } from '../stores/card/agentsCardStore';
 
 const modelValue = defineModel<AgentCard>({
@@ -47,8 +46,5 @@ defineProps<{
 
 const { t } = useI18n();
 
-const { disableUserInput } = useUserAccessControl();
-const disableAgentCardInput = computed(
-	() => disableUserInput.value || !!modelValue.value.userDeactivated,
-);
+const { disableAgentCardInput } = useDisableAgentCardInput();
 </script>

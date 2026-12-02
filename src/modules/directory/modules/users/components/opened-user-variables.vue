@@ -37,7 +37,7 @@ import type { CardValidationFields } from '@webitel/ui-datalist/card';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
+import { useDisableUserCardInput } from '../composables/useDisableUserCardInput';
 
 const modelValue = defineModel<UserCard>({
 	required: true,
@@ -48,12 +48,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const { disableUserInput } = useUserAccessControl();
-const disableUserCardInput = computed(
-	() =>
-		disableUserInput.value ||
-		(!!modelValue.value.id && !!modelValue.value.deactivated),
-);
+const { disableUserCardInput } = useDisableUserCardInput();
 
 const headers = computed(() => [
 	{
