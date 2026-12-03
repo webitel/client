@@ -313,7 +313,13 @@ const loadRolesOptions = (params: Record<string, unknown>) => {
 		};
 	}
 
-	return RolesAPI.getLookup(params);
+	return RolesAPI.getLookup({
+		...params,
+		fields: [
+			'id',
+			'name',
+		],
+	});
 };
 
 const loadLicenseOptions = async (params: Record<string, unknown>) => {
