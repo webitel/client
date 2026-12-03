@@ -30,6 +30,7 @@
           :disabled="disableUserInput || !hasCalendarsReadAccess"
           :label="t('objects.ccenter.queues.timezone')"
           :search-method="loadTimezoneOptions"
+          :show-clear="false"
         />
         <wt-single-select
           v-model:model-value="modelValue.bucket"
