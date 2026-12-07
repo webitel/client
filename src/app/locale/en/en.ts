@@ -694,6 +694,7 @@ export default {
 						status: 'Status',
 						number: 'Phone number',
 						review: 'Review',
+						phoneNumberDetails: 'Phone number details',
 					},
 				},
 				viber: {

@@ -701,6 +701,7 @@ export default {
 						status: 'Holat',
 						number: 'Telefon raqami',
 						review: 'Qaror',
+						phoneNumberDetails: 'Telefon raqamlari tafsilotlari',
 					},
 				},
 				viber: {

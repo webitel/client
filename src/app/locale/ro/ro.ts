@@ -700,6 +700,7 @@ export default {
 						status: 'Status',
 						number: 'Număr de telefon',
 						review: 'Recenzie',
+						phoneNumberDetails: 'Detalii numere de telefon',
 					},
 				},
 				viber: {
