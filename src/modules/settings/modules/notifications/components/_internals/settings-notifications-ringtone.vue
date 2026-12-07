@@ -10,23 +10,13 @@
           :label="t('settings.ringtones.customRingtone')"
           @update:selected="toggleCustomRingtone"
         />
-        <wt-single-select
+        <ringtone-select
           :model-value="ringtone"
-          :options="options"
           :disabled="!isCustomRingtone"
           :show-clear="false"
+          :closable-player="false"
           :label="t('settings.ringtones.ringtone')"
-          option-label="label"
-          data-key="label"
           @update:model-value="selectRingtone"
-        />
-        <wt-player
-          v-if="audioLink.src"
-          :src="audioLink"
-          :file-name="ringtone.name"
-          :closable="false"
-          :autoplay="false"
-          position="static"
         />
         <wt-button
           :disabled="isRingtoneSaved"
@@ -41,8 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import { WtPlayer } from '@webitel/ui-sdk/components';
 import { useI18n } from 'vue-i18n';
+import RingtoneSelect from '../../../../../../app/components/ringtone-select.vue';
 import SettingsSectionWrapper from '../../../../components/_internals/settings-section-wrapper.vue';
 import { useRingtone } from '../../composables/useRingtone';
 
@@ -51,8 +41,6 @@ const { t } = useI18n();
 const {
 	isCustomRingtone,
 	ringtone,
-	options,
-	audioLink,
 	isRingtoneSaved,
 	toggleCustomRingtone,
 	selectRingtone,
