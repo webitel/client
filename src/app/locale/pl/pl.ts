@@ -698,6 +698,7 @@ export default {
 						status: 'Status',
 						number: 'Numer telefonu',
 						review: 'Przegląd',
+						phoneNumberDetails: 'Szczegóły numerów telefonu',
 					},
 				},
 				viber: {

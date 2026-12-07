@@ -707,6 +707,7 @@ export default {
 						status: 'Статус',
 						number: 'Номер телефона',
 						review: 'Рассмотрение',
+						phoneNumberDetails: 'Детали номеров телефона',
 					},
 				},
 				viber: {

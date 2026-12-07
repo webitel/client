@@ -694,6 +694,7 @@ export default {
 						status: 'Күй',
 						number: 'Телефон нөмірі',
 						review: 'Бағалау',
+						phoneNumberDetails: 'Телефон нөмірлерінің мәліметтері',
 					},
 				},
 				viber: {

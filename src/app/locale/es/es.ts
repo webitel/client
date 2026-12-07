@@ -703,6 +703,7 @@ export default {
 						status: 'Estado',
 						number: 'Número de teléfono',
 						review: 'Revisión',
+						phoneNumberDetails: 'Detalles de los números de teléfono',
 					},
 				},
 				viber: {

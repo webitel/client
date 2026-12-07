@@ -706,6 +706,7 @@ export default {
 						status: 'Статус',
 						number: 'Номер телефону',
 						review: 'Розгляд',
+						phoneNumberDetails: 'Деталі номерів телефону',
 					},
 				},
 				viber: {
