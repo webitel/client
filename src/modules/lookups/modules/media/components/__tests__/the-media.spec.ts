@@ -46,12 +46,12 @@ describe('TheMedia', () => {
 		it('hands the stream URL to the storage-file helper', () => {
 			openFile({
 				id: '42',
-				name: 'payload.html',
+				name: 'file.html',
 			});
 
 			expect(openStorageFileInNewTab).toHaveBeenCalledWith({
 				url: expect.stringContaining('/storage/media/42/stream'),
-				name: 'payload.html',
+				name: 'file.html',
 			});
 		});
 
@@ -60,7 +60,7 @@ describe('TheMedia', () => {
 
 			openFile({
 				id: '42',
-				name: 'payload.html',
+				name: 'file.html',
 			});
 
 			expect(open).not.toHaveBeenCalled();

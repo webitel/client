@@ -389,7 +389,7 @@ const getMediaFileFormat = ({ name = '', mimeType = '' }: StorageMediaFile) => {
 };
 
 const openFile = ({ id = '', name = '' }: StorageMediaFile) => {
-	// not window.open(streamUrl): an uploaded .html would run in the app's origin
+	// the helper decides by file type whether to open the file or save it
 	openStorageFileInNewTab({
 		url: getMediaStreamUrl(id, {
 			auth: getMediaUrlAuth(),
