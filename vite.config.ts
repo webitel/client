@@ -73,6 +73,16 @@ export default ({ mode }) => {
 			coverage: {
 				enabled: true,
 				reporter: 'json',
+				// without `include` Vitest only reports files imported by tests,
+				// so untested files would be invisible instead of 0%
+				include: [
+					'src/**/*.{js,ts,vue}',
+				],
+				exclude: [
+					'**/*.d.ts',
+					'**/*.{test,spec,config}.*',
+					'**/{__tests__,tests,test,e2e,gen,gen-wire,locale}/**',
+				],
 			},
 			environment: 'happy-dom',
 			// some modules read VITE_API_URL at import time (e.g. getChatOriginUrl);
