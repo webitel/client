@@ -233,6 +233,7 @@ export default {
 				usage: 'Uso',
 				expiryDays: 'Días de vigencia',
 				expiryDate: 'Fecha de vencimiento',
+				notifiedUsers: 'Usuarios notificados',
 				roleAdmin: 'Admin',
 				license: 'Licencia',
 				devices: 'Dispositivos',

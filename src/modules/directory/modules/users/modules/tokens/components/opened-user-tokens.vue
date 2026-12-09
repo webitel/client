@@ -69,6 +69,12 @@
         <template #expiresAt="{ item }">
           {{ formatDate(item.expiresAt, FormatDateMode.DATE) }}
         </template>
+        <template #notifyUsers="{ item }">
+          <wt-display-chip-items
+            v-if="item.notifyUsers?.length"
+            :items="item.notifyUsers"
+          />
+        </template>
         <template #actions="{ item }">
           <wt-icon-action
             :disabled="!hasDeleteAccess"

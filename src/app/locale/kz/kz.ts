@@ -233,6 +233,7 @@ export default {
 				usage: 'Пайдалану',
 				expiryDays: 'Жарамдылық мерзімі',
 				expiryDate: 'Жарамдылық мерзімі',
+				notifiedUsers: 'Хабарлама алушылар',
 				roleAdmin: 'Админ',
 				license: 'Лицензия',
 				devices: 'Құрылғылар',

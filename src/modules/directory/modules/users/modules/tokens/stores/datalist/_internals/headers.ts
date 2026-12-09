@@ -10,13 +10,6 @@ export const headers: DatalistTableHeader[] = [
 		sort: SortSymbols.NONE,
 	},
 	{
-		value: 'createdAt',
-		locale: 'objects.createdAt',
-		field: 'created_at',
-		show: true,
-		sort: SortSymbols.NONE,
-	},
-	{
 		value: 'expiresAt',
 		locale: 'objects.directory.users.expiryDate',
 		field: 'expires_at',
@@ -24,9 +17,23 @@ export const headers: DatalistTableHeader[] = [
 		sort: SortSymbols.NONE,
 	},
 	{
+		value: 'createdAt',
+		locale: 'objects.createdAt',
+		field: 'created_at',
+		show: true,
+		sort: SortSymbols.NONE,
+	},
+	{
 		value: 'createdBy',
 		locale: 'objects.createdBy',
 		field: 'created_by',
+		show: true,
+		sort: SortSymbols.NONE,
+	},
+	{
+		value: 'notifyUsers',
+		locale: 'objects.directory.users.notifiedUsers',
+		field: 'notify_users',
 		show: true,
 		sort: SortSymbols.NONE,
 	},

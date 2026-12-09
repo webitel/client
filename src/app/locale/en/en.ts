@@ -230,6 +230,7 @@ export default {
 				usage: 'Usage',
 				expiryDays: 'Expiry days',
 				expiryDate: 'Expiry date',
+				notifiedUsers: 'Notified users',
 				roleAdmin: 'Admin',
 				license: 'License',
 				devices: 'Devices',
