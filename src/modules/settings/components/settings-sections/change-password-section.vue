@@ -12,11 +12,10 @@
         :label="t('auth.password')"
         @update:model-value="newPassword = $event"
       />
-      <wt-input-text
+      <wt-password
         v-model:model-value="confirmNewPassword"
         :label="t('auth.confirmPassword')"
         :v="v$.confirmNewPassword"
-				hide-input-value
       />
       <wt-button
         :disabled="v$.$invalid"

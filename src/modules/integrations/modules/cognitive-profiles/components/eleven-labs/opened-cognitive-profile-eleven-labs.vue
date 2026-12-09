@@ -40,7 +40,7 @@
         :label="$t('objects.key')"
         :v="v.itemInstance.properties.key"
         :model-value="itemInstance.properties.key"
-        :label-props="{ hint: $t('objects.directory.passwordInfo'), hintPosition: 'right' }"
+        :label-props="{ hint: $t('webitelUI.password.hashHint'), hintPosition: 'right' }"
         required
         @update:model-value="setItemProp({ path: 'properties.key', value: $event })"
       />

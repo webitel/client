@@ -17,7 +17,7 @@
       <wt-input-text
         :disabled="disableUserInput"
         :label="$t('objects.integrations.storage.s3Access')"
-        :label-props="{ hint: $t('objects.directory.passwordInfo'), hintPosition: 'right' }"
+        :label-props="{ hint: $t('webitelUI.password.hashHint'), hintPosition: 'right' }"
         :v="v.itemInstance.properties.accessKey"
         :model-value="itemInstance.properties.accessKey"
         required

@@ -144,11 +144,13 @@
             authBtnText }}
           </wt-button>
         </div>
-        <password-input
+        <wt-password
           v-if="isPlainAuthType"
+          hide-hash
           :disabled="disableUserInput"
           :v="v.itemInstance.password"
           :model-value="itemInstance.password"
+          :actions="passwordActions"
           @update:model-value="setItemProp({ prop: 'password', value: $event })"
         />
       </div>
@@ -160,17 +162,13 @@
 <script>
 import { FlowsAPI } from '@webitel/api-services/api';
 import { EngineEmailAuthType } from '@webitel/api-services/gen/models';
-import { WtObject } from '@webitel/ui-sdk/enums';
+import { PasswordAction, WtObject } from '@webitel/ui-sdk/enums';
 import isEmpty from '@webitel/ui-sdk/src/scripts/isEmpty';
 import { mapActions } from 'vuex';
-import PasswordInput from '../../../../../app/components/utils/generate-password-input.vue';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import openedTabComponentMixin from '../../../../../app/mixins/objectPagesMixins/openedObjectTabMixin/openedTabComponentMixin';
 export default {
 	name: 'OpenedEmailProfileGeneral',
-	components: {
-		PasswordInput,
-	},
 	mixins: [
 		openedTabComponentMixin,
 	],
@@ -182,6 +180,10 @@ export default {
 		return {
 			disableUserInput,
 			hasFlowsReadAccess,
+			passwordActions: [
+				PasswordAction.Copy,
+				PasswordAction.Generate,
+			],
 		};
 	},
 	data: () => ({
