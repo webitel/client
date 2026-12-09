@@ -41,6 +41,13 @@
         :delete-count="deleteCount"
         @close="closeDelete"
       />
+      <object-list-popup
+        :data-list="objectListPopupData"
+        :route-name="objectListPopupItemRouteName"
+        :shown="!!objectListPopupData"
+        :title="objectListPopupTitle"
+        @close="closeObjectListPopup"
+      />
 
       <section class="table-section">
         <header class="table-title">
@@ -182,20 +189,15 @@
                     {{ item.resourceGroups[0].name }}
                   </wt-item-link>
                 </template>
-                <template #items="{ items }">
+                <template #activator>
                   <div
-                    v-for="listItem of items"
-                    :key="listItem.id"
+                    v-if="item.resourceGroups.length > 1"
+                    class="the-queues__chip-counter"
+                    tabindex="0"
+                    @click="openResourceGroupsPopup(item)"
+                    @keydown.enter="openResourceGroupsPopup(item)"
                   >
-                    <wt-item-link
-                      :link="{
-                        name: `${RouteNames.ResourceGroups}-card`,
-                        params: { id: listItem.id },
-                      }"
-                      target="_blank"
-                    >
-                      {{ listItem.name }}
-                    </wt-item-link>
+                    <wt-chip>+{{ item.resourceGroups.length - 1 }}</wt-chip>
                   </div>
                 </template>
               </wt-display-chip-items>
@@ -216,20 +218,15 @@
                     {{ item.resources[0].name }}
                   </wt-item-link>
                 </template>
-                <template #items="{ items }">
+                <template #activator>
                   <div
-                    v-for="listItem of items"
-                    :key="listItem.id"
+                    v-if="item.resources.length > 1"
+                    class="the-queues__chip-counter"
+                    tabindex="0"
+                    @click="openResourcesPopup(item)"
+                    @keydown.enter="openResourcesPopup(item)"
                   >
-                    <wt-item-link
-                      :link="{
-                        name: `${RouteNames.Resources}-card`,
-                        params: { id: listItem.id },
-                      }"
-                      target="_blank"
-                    >
-                      {{ listItem.name }}
-                    </wt-item-link>
+                    <wt-chip>+{{ item.resources.length - 1 }}</wt-chip>
                   </div>
                 </template>
               </wt-display-chip-items>
@@ -303,6 +300,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
+import ObjectListPopup from '../../../../../app/components/object-list-popup.vue';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { RouteNames } from '../../../../../app/router/_internals/RouteNames.enum';
 import { useUserinfoStore } from '../../../../userinfo/stores/userinfoStore';
@@ -371,6 +369,21 @@ const hasPanelFilters = computed(() =>
 const isQueueSelectPopup = ref(false);
 const isAttemptsResetPopup = ref(false);
 
+/**
+ * What `object-list-popup` accepts. The generated resource models are
+ * interfaces without an index signature, so TS will not widen them to this
+ * shape on its own — hence the casts at each assignment below.
+ */
+type ObjectListItem = {
+	id?: string | number;
+	name?: string;
+	[key: string]: unknown;
+};
+
+const objectListPopupData = ref<ObjectListItem[] | null>(null);
+const objectListPopupTitle = ref('');
+const objectListPopupItemRouteName = ref<string | null>(null);
+
 const {
 	isVisible: isDeleteConfirmationPopup,
 	deleteCount,
@@ -422,6 +435,24 @@ const openMembers = (item: Queue) =>
 		},
 	});
 
+const openResourcesPopup = (item: Queue) => {
+	objectListPopupData.value = item.resources as ObjectListItem[];
+	objectListPopupTitle.value = t('objects.ccenter.queues.resources', 2);
+	objectListPopupItemRouteName.value = RouteNames.Resources;
+};
+
+const openResourceGroupsPopup = (item: Queue) => {
+	objectListPopupData.value = item.resourceGroups as ObjectListItem[];
+	objectListPopupTitle.value = t('objects.ccenter.queues.resourceGroups', 2);
+	objectListPopupItemRouteName.value = RouteNames.ResourceGroups;
+};
+
+const closeObjectListPopup = () => {
+	objectListPopupData.value = null;
+	objectListPopupTitle.value = '';
+	objectListPopupItemRouteName.value = null;
+};
+
 const changeStateItem = async (index: number, value: boolean) => {
 	await patchItemProperty({
 		index,
@@ -454,5 +485,9 @@ const {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xs);
+}
+
+.the-queues__chip-counter {
+  cursor: pointer;
 }
 </style>
