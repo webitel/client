@@ -234,6 +234,7 @@ export default {
 				usage: 'Utilizare',
 				expiryDays: 'Zile de valabilitate',
 				expiryDate: 'Data expirării',
+				notifiedUsers: 'Utilizatori notificați',
 				roleAdmin: 'Admin',
 				license: 'Licență',
 				devices: 'Dispozitive',

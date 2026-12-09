@@ -235,6 +235,7 @@ export default {
 				usage: 'Ishlatish',
 				expiryDays: 'Amal qilish muddati',
 				expiryDate: 'Amal qilish muddati',
+				notifiedUsers: 'Xabarnoma oluvchilar',
 				roleAdmin: 'Admin',
 				license: 'Litsenziya',
 				devices: 'Quvurlar',

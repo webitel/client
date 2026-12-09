@@ -233,6 +233,7 @@ export default {
 				usage: 'Sử dụng',
 				expiryDays: 'Số ngày hiệu lực',
 				expiryDate: 'Ngày hết hạn',
+				notifiedUsers: 'Người dùng được thông báo',
 				roleAdmin: 'Quản trị viên',
 				license: 'Giấy phép',
 				devices: 'Thiết bị',

@@ -236,6 +236,7 @@ export default {
 				usage: 'Использование',
 				expiryDays: 'Срок действия',
 				expiryDate: 'Срок действия',
+				notifiedUsers: 'Получатели уведомлений',
 				roleAdmin: 'Администратор',
 				license: 'Лицензия',
 				devices: 'Устройство',
