@@ -1,9 +1,10 @@
 <template>
-  <generate-password-input
+  <wt-password
     :v="v$.model"
     v-model:model-value="model"
     class="user-password-input"
     v-bind="attrs"
+    :actions="[PasswordAction.Copy, PasswordAction.Generate]"
   />
 </template>
 
@@ -11,9 +12,9 @@
 import { useVuelidate } from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
 import { ConfigurationsAPI } from '@webitel/api-services/api';
+import { PasswordAction } from '@webitel/ui-sdk/enums';
 import { computed, ref, useAttrs, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import GeneratePasswordInput from './generate-password-input.vue';
 
 const model = defineModel({
 	type: String,

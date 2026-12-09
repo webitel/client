@@ -26,11 +26,13 @@
         :model-value="itemInstance.username"
         @update:model-value="setItemProp({ prop: 'username', value: $event })"
       />
-      <password-input
+      <wt-password
+        hide-hash
         :disabled="disableUserInput"
         :v="v.itemInstance.password"
         :model-value="itemInstance.password"
         required
+        :actions="passwordActions"
         @update:model-value="setItemProp({ prop: 'password', value: $event })"
       />
       <wt-single-select
@@ -68,15 +70,11 @@
 
 <script>
 import { FlowsAPI } from '@webitel/api-services/api';
-import { WtObject } from '@webitel/ui-sdk/enums';
-import PasswordInput from '../../../../../app/components/utils/generate-password-input.vue';
+import { PasswordAction, WtObject } from '@webitel/ui-sdk/enums';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import openedTabComponentMixin from '../../../../../app/mixins/objectPagesMixins/openedObjectTabMixin/openedTabComponentMixin';
 export default {
 	name: 'OpenedSipGatewayRegisterGeneral',
-	components: {
-		PasswordInput,
-	},
 	mixins: [
 		openedTabComponentMixin,
 	],
@@ -88,6 +86,10 @@ export default {
 		return {
 			disableUserInput,
 			hasFlowsReadAccess,
+			passwordActions: [
+				PasswordAction.Copy,
+				PasswordAction.Generate,
+			],
 		};
 	},
 	methods: {
