@@ -15,7 +15,7 @@
       <section class="table-section">
         <header class="table-title">
           <h3 class="table-title__title">
-            {{ t('objects.lookups.quickReplies.quickReplies') }}
+            {{ t('objects.lookups.quickReplies.quickReplies', 2) }}
           </h3>
           <wt-action-bar
             :include="[IconAction.REFRESH, IconAction.DELETE]"
