@@ -15,7 +15,7 @@
       <section class="table-section">
         <header class="table-title">
           <h3 class="table-title__title">
-            {{ t('objects.lookups.activityTypes.activityTypes') }}
+            {{ t('objects.lookups.activityTypes.activityTypes', 2) }}
           </h3>
           <wt-action-bar
             :include="[IconAction.REFRESH, IconAction.DELETE]"
@@ -201,7 +201,7 @@ const path = computed(() => [
 		name: t('objects.lookups.lookups'),
 	},
 	{
-		name: t('objects.lookups.activityTypes.activityTypes'),
+		name: t('objects.lookups.activityTypes.activityTypes', 2),
 		route: '/lookups/activity-types',
 	},
 ]);

@@ -84,7 +84,7 @@ const path = computed(() => [
 		name: t('objects.lookups.lookups'),
 	},
 	{
-		name: t('objects.lookups.activityTypes.activityTypes'),
+		name: t('objects.lookups.activityTypes.activityTypes', 2),
 		route: '/lookups/activity-types',
 	},
 	{
