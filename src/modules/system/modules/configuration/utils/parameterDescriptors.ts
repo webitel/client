@@ -171,6 +171,11 @@ const parameterDescriptors: {
 		type: ConfigurationValueType.Number,
 		defaultValue: 30,
 	},
+	[EngineSystemSettingName.NotificationDisplayTimeout]: {
+		type: ConfigurationValueType.Number,
+		defaultValue: 30,
+		valueSchema: z.number().min(1),
+	},
 	[EngineSystemSettingName.SelfAssignedCallSoundNotification]: {
 		type: ConfigurationValueType.Boolean,
 	},
