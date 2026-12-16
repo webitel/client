@@ -77,6 +77,38 @@ describe('queue member communications datalist store', () => {
 		});
 	});
 
+	// [Claude] https://webitel.atlassian.net/browse/WTEL-11161
+	it('passes the abort signal through to the api', async () => {
+		const { signal } = new AbortController();
+
+		await getMemberCommunicationsList(
+			{
+				parentId: '42',
+				queueId: '7',
+			},
+			{
+				signal,
+			},
+		);
+
+		expect(getCommunications.mock.lastCall?.[1]).toEqual({
+			signal,
+		});
+	});
+
+	// [Claude] https://webitel.atlassian.net/browse/WTEL-11161
+	it('aborts the request of a closed popup', async () => {
+		const store = useQueueMemberCommunicationsDatalistStore();
+		getCommunications.mockReturnValueOnce(new Promise(() => {}));
+
+		open(store, '42');
+		await vi.waitFor(() => expect(getCommunications).toHaveBeenCalled());
+		const ofClosed = getCommunications.mock.lastCall?.[1]?.signal;
+		store.$reset();
+
+		expect(ofClosed?.aborted).toBe(true);
+	});
+
 	/** `field` goes out as the sort key; engine sorts by exactly these three */
 	it('sorts by destination, type and priority', () => {
 		const store = useQueueMemberCommunicationsDatalistStore();
