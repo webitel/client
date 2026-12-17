@@ -1,3 +1,4 @@
+// temporary: verifies the coverage report from reusable-workflows@v2 (do not merge)
 /// <reference types="vitest/config" />
 
 import vue from '@vitejs/plugin-vue';
