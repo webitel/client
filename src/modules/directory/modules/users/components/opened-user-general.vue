@@ -407,9 +407,10 @@ const applyUserStatus = (deactivated: boolean) => {
 	);
 
 	if (!hasUnsavedEdits) {
-		// [Claude] a new original object is copied into the draft, and the card stays clean
+		// [Claude] a new original object is copied into the draft, and the card stays clean.
+		// [Claude] Spread the raw object: nested reactive proxies make the store's structuredClone throw
 		originalItemInstance.value = {
-			...originalItemInstance.value,
+			...toRaw(originalItemInstance.value),
 			deactivated,
 		};
 		return;
