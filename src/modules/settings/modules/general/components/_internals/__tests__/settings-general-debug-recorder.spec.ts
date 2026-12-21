@@ -25,7 +25,10 @@ const mountSection = () =>
 		global: {
 			stubs: {
 				WtHint: {
-					template: '<span class="hint-stub"><slot /></span>',
+					props: [
+						'text',
+					],
+					template: '<span class="hint-stub">{{ text }}</span>',
 				},
 				WtButton: {
 					template: '<button class="button-stub"><slot /></button>',

@@ -7,9 +7,8 @@
     <wt-hint
       v-show="!copied"
       :icon-color="`on-${color}`"
-    >
-      {{ t('objects.routing.chatGateways.webchat.copyCodeHint') }}
-    </wt-hint>
+      :text="t('objects.routing.chatGateways.webchat.copyCodeHint')"
+    />
   </wt-button>
 </template>
 
