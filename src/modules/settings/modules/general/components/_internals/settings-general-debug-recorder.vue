@@ -11,7 +11,7 @@
         <template #label>
           <div class="settings-general-debug-recorder__label">
             <p>{{ t('settings.debugRecorder.toggle') }}</p>
-            <wt-hint>{{ t('settings.debugRecorder.hint') }}</wt-hint>
+            <wt-hint :text="t('settings.debugRecorder.hint')" />
           </div>
         </template>
       </settings-switcher-row>

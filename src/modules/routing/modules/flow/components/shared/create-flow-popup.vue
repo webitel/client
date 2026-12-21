@@ -26,7 +26,7 @@
             >
             <p class="create-flow-popup__editor-title typo-subtitle-2">
               {{ editor.title }}
-              <wt-hint>{{ editor.description }}</wt-hint>
+              <wt-hint :text="editor.description" />
             </p>
           </button>
         </section>
