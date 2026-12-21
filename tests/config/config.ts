@@ -1,3 +1,4 @@
+import './web-storage';
 import { config } from '@vue/test-utils';
 import ToastService from 'primevue/toastservice';
 import { vi } from 'vitest';
