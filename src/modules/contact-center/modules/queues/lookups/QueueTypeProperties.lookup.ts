@@ -281,7 +281,7 @@ const QueueTypeProperties: Readonly<Record<number, QueueTypeProperty>> =
 			],
 		},
 		// staging only https://webitel.atlassian.net/browse/WS-2
-		...(import.meta.env.VITE_STAGING_ENV === 'true'
+		...(true /* import.meta.env.VITE_STAGING_ENV === 'true' */
 			? {
 					[QueueType.IM_CHAT_QUEUE]: {
 						locale: baseLocale.concat('.imChatQueue'),
