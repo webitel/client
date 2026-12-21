@@ -10,10 +10,18 @@
         {{ t('objects.integrations.singleSignOn.mapping') }}
       </h3>
     </template>
+    <template #header-type="{ header }">
+      <div class="wt-table__th__content typo-body-1-bold">
+        {{ header.text }}
+        <wt-hint
+          :text="t('objects.integrations.singleSignOn.mappingKeyHint')"
+          icon-color="default"
+        />
+      </div>
+    </template>
     <template #type="{ item }">
       <wt-input-text
         v-model:model-value="item.type"
-        v-tooltip="t('objects.integrations.singleSignOn.mappingKeyHint')"
         :disabled="disableUserInput"
         :placeholder="t('vocabulary.keys')"
       />
