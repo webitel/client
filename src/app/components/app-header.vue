@@ -43,7 +43,7 @@ import { WtDarkModeSwitcher } from '@webitel/ui-sdk/modules/Appearance';
 import {
 	UserNotificationsPopover,
 	useUserNotificationsSocket,
-} from '@webitel/ui-sdk/modules/UserNotificationsList';
+} from '@webitel/ui-sdk/modules/UserNotifications';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
