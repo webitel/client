@@ -358,8 +358,8 @@ export default {
 					dialog: 'В розмові',
 					onhold: 'На утриманні',
 				},
-				passwordSetFromAccount:
-					'Якщо Ви не встановите пароль, він буде таким же, як і акаунт',
+				passwordGenerated:
+					'Якщо Ви не встановите пароль, буде згенеровано випадковий',
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -597,6 +597,8 @@ export default {
 				flow: 'Схема | Схеми',
 				allFlowSchemas: 'Всі схеми',
 				createFlowSelectionPopup: 'Створити нову схему',
+				importInvalidFile: 'Файл не містить коректної схеми',
+				overwriteTarget: 'Схему "{name}" (ID {id}) буде перезаписано',
 				createNew: 'Створити нову схему?',
 				editor: 'Редактор',
 				diagram: {

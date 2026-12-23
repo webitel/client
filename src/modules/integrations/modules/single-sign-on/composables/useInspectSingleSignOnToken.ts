@@ -1,28 +1,28 @@
 const TIMEOUT = 120_000;
 const INTERVAL = 300;
-const STORAGE_KEY = 'ssoInspectToken';
+const CALLBACK_PATH = '/login/complete';
+const LEGACY_STORAGE_KEY = 'ssoInspectToken';
+
+const inspectResults = new Map<string, unknown>();
 
 export const useInspectSingleSignOnToken = () => {
+	localStorage.removeItem(LEGACY_STORAGE_KEY);
+
 	const getUrl = (id: string) => `/api/login/${id}/inspect`;
 
 	const parseTokenData = (tab) => {
+		if (!tab.location.pathname.endsWith(CALLBACK_PATH)) return null;
+
 		const bodyText = tab.document.body?.textContent?.trim();
 		if (!bodyText) return null;
 
 		return JSON.parse(bodyText);
 	};
 
-	const getToken = () => {
-		const token = localStorage.getItem(STORAGE_KEY);
-		return token ? JSON.parse(token) : {};
-	};
+	const getTokenData = (id: string) => inspectResults.get(id) ?? null;
 
-	const getTokenDataFromStorage = (id: string) => getToken()[id] ?? null;
-
-	const setTokenDataToStorage = (id: string, data) => {
-		const allTokens = getToken();
-		allTokens[id] = data;
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(allTokens));
+	const setTokenData = (id: string, data: unknown) => {
+		inspectResults.set(id, data);
 	};
 
 	const watchSsoTab = (
@@ -56,7 +56,7 @@ export const useInspectSingleSignOnToken = () => {
 			}
 			if (!data) return;
 
-			setTokenDataToStorage(id, data);
+			setTokenData(id, data);
 			finish(data);
 		};
 
@@ -65,18 +65,20 @@ export const useInspectSingleSignOnToken = () => {
 	};
 
 	const inspectToken = (id: string, onResult: (data: any) => void) => {
-		const tab = window.open(getUrl(id), '_blank');
+		const tab = window.open('about:blank', '_blank');
 		if (!tab) {
 			onResult(null);
 			return;
 		}
 
+		tab.opener = null;
+		tab.location.href = getUrl(id);
+
 		watchSsoTab(id, tab, onResult);
 	};
 
 	return {
-		getTokenDataFromStorage,
-		setTokenDataToStorage,
+		getTokenData,
 		inspectToken,
 	};
 };

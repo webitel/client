@@ -94,6 +94,7 @@ const parameterDescriptors: {
 	},
 	[EngineSystemSettingName.DefaultPassword]: {
 		type: ConfigurationValueType.String,
+		secret: true,
 	},
 
 	[EngineSystemSettingName.ExportSettings]: {

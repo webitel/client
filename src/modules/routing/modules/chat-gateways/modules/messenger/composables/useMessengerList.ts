@@ -6,7 +6,7 @@ import type { ChatGatewayChannelSetup } from '@webitel/api-services/enums';
 import { useEventBus } from '@webitel/ui-sdk/composables';
 import { type MaybeRefOrGetter, type Ref, ref, toValue } from 'vue';
 
-import { getAppUrls } from '../../../../../../../app/api/getAppUrls';
+import { getChatUrl } from '../../../../../../../app/api/getAppUrls';
 import openMessengerWindow from '../../../scripts/openMessengerWindow';
 
 /**
@@ -29,7 +29,9 @@ export const useMessengerList = <Item>({
 	/** [Claude] the gateway's channel address in the chat service */
 	const channelParams = (): ChatGatewayChannelParams => ({
 		uri: toValue(uri) ?? '',
-		appUrls: getAppUrls(),
+		appUrls: {
+			chatUrl: getChatUrl(),
+		},
 	});
 
 	const loadList = async () => {

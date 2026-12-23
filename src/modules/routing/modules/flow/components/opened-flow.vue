@@ -108,7 +108,7 @@ watch(
 		const id = route.params.id || 'new';
 		const type = route.query.type || '';
 		window.location.replace(
-			`${import.meta.env.VITE_FLOW_DIAGRAM_URL}/${id}/${type}`,
+			`${import.meta.env.VITE_FLOW_DIAGRAM_URL}/${encodeURIComponent(String(id))}/${encodeURIComponent(String(type))}`,
 		);
 	},
 	{

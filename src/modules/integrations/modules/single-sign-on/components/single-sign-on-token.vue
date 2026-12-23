@@ -3,7 +3,7 @@
     <p class="typo-body-2">
       {{ t('objects.integrations.singleSignOn.inspectDescription') }}
     </p>
-    <wt-button @click="getTokenData" :disabled="disabled">
+    <wt-button @click="inspect" :disabled="disabled">
       {{ t('objects.integrations.singleSignOn.inspect') }}
     </wt-button>
 
@@ -49,7 +49,7 @@ defineProps<{
 
 const { t } = useI18n();
 const route = useRoute();
-const { getTokenDataFromStorage, inspectToken } = useInspectSingleSignOnToken();
+const { getTokenData, inspectToken } = useInspectSingleSignOnToken();
 
 const isShownPopup = ref(false);
 const tokenData = ref('');
@@ -63,7 +63,7 @@ const setTokenData = (data) => {
 };
 
 const setInitialTokenData = () => {
-	const currentToken = getTokenDataFromStorage(route.params.id as string);
+	const currentToken = getTokenData(route.params.id as string);
 	setTokenData(currentToken);
 };
 
@@ -73,7 +73,7 @@ onMounted(() => {
 
 watch(() => route.params.id, setInitialTokenData);
 
-const getTokenData = () => {
+const inspect = () => {
 	inspectToken(route.params.id as string, (data) => {
 		if (!data) return;
 

@@ -23,7 +23,7 @@
         :regle-validation="captchaFields?.sitekey"
         required
       />
-      <wt-input-text
+      <wt-password
         v-model:model-value="captcha.secret"
         :disabled="disableCaptchaFields"
         :label="t('objects.routing.chatGateways.webchat.recaptcha.secret')"

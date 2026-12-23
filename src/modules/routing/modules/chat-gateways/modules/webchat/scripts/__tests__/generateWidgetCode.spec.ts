@@ -104,4 +104,65 @@ describe('generateWidgetCode', () => {
 		metadata.appointment.successTitle = 'Thanks';
 		expect(getConfig(metadata).appointment).not.toHaveProperty('successTitle');
 	});
+
+	it('keeps markup characters escaped inside the config', () => {
+		const successTitle = '</script><!-- x -->\u2028\u2029';
+		const metadata = webchatMetadata();
+		metadata.appointment.enabled = true;
+		metadata.appointment.showDefaultHeading = false;
+		metadata.appointment.successTitle = successTitle;
+
+		const code = generateWidgetCode(
+			{
+				uri: '/bot',
+				metadata,
+			},
+			urls,
+		);
+
+		expect(code).not.toContain('</script');
+		expect(code).not.toContain('<!--');
+		expect(code).not.toMatch(/[\u2028\u2029]/);
+		expect(getConfig(metadata).appointment.successTitle).toBe(successTitle);
+	});
+
+	it('keeps only web, mail and viber links for alternative channels', () => {
+		const metadata = webchatMetadata();
+		metadata.alternativeChannels.viber = {
+			enabled: true,
+			url: 'viber://bot',
+		};
+		metadata.alternativeChannels.email = {
+			enabled: true,
+			url: 'mailto:help@example.com',
+		};
+		metadata.alternativeChannels.telegram = {
+			enabled: true,
+			url: 'https://t.me/bot',
+		};
+		metadata.alternativeChannels.whatsapp = {
+			enabled: true,
+			url: 'javascript:void 0',
+		};
+		metadata.alternativeChannels.messenger = {
+			enabled: true,
+			url: 'http://example.com',
+		};
+
+		expect(getConfig(metadata).alternativeChannels).toEqual({
+			viber: 'viber://bot',
+			email: 'mailto:help@example.com',
+			telegram: 'https://t.me/bot',
+		});
+	});
+
+	it('leaves out a call endpoint that is not a websocket address', () => {
+		const metadata = webchatMetadata();
+		metadata.call.enabled = true;
+		metadata.call.url = 'javascript:void 0';
+
+		expect(getConfig(metadata).call).toEqual({
+			id: 'bot',
+		});
+	});
 });
