@@ -57,7 +57,7 @@
           <wt-icon-action
             :disabled="!access.update"
             action="delete"
-            @click="changeAccessMode({ item, ruleName: AccessRuleName.R, mode: { id: AccessMode.Forbidden } })"
+            @click="removeRolePermissions(item)"
           />
         </template>
       </wt-table>
@@ -78,7 +78,6 @@
 <script setup lang="ts">
 import { ObjectClassesAPI } from '@webitel/api-services/api';
 import {
-	AccessMode,
 	AccessRuleColumn,
 	AccessRuleName,
 	type ChangeAccessModePayload,
@@ -163,6 +162,21 @@ const changeAccessMode = ({
 		ruleName,
 		mode,
 	});
+	if (!grants) return;
+
+	return patchRbac({
+		grantorId: item.grantor.id,
+		changes: {
+			grantee: +item.grantee.id,
+			grants,
+		},
+	});
+};
+
+const removeRolePermissions = (item: RbacItem) => {
+	const grants = Object.values(AccessRuleName)
+		.filter((ruleName) => item.access[ruleName]?.rule)
+		.join('');
 	if (!grants) return;
 
 	return patchRbac({
