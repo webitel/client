@@ -39,7 +39,7 @@
       />
       <template v-else>
         <div v-if="isElevenLabs" />
-        <wt-input-text
+        <wt-password
           v-model:model-value="properties.key"
           :disabled="disableUserInput"
           :label="t('objects.key')"

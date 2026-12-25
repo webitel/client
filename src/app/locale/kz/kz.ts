@@ -354,8 +354,8 @@ export default {
 					dialog: 'Диалог',
 					onhold: 'Күту режимінде',
 				},
-				passwordSetFromAccount:
-					'Егер сіз құпия сөзді орнатпасаңыз, ол аккаунттың құпия сөзімен бірдей болады',
+				passwordGenerated:
+					'Егер сіз құпия сөзді орнатпасаңыз, кездейсоқ құпия сөз жасалады',
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -587,6 +587,8 @@ export default {
 				flow: 'Өткізу схемасы | Өткізу схемалары',
 				allFlowSchemas: 'Барлық өткізу схемалары',
 				createFlowSelectionPopup: 'Жаңа өткізу құру',
+				importInvalidFile: 'Файлда жарамды схема жоқ',
+				overwriteTarget: '"{name}" схемасы (ID {id}) қайта жазылады',
 				createNew: 'Жаңа құру ма?',
 				editor: 'Редактор',
 				diagram: {

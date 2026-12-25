@@ -245,7 +245,8 @@ const isMultiselectValue = (value: unknown): value is unknown[] =>
 	Array.isArray(value) && value.length > 0;
 
 const getScalarValueLabel = (settingName: string, value: unknown) => {
-	const { select } = getParameterDescriptor(settingName);
+	const { select, secret } = getParameterDescriptor(settingName);
+	if (secret && value) return '••••••••';
 	const option = select?.options?.find((opt) => opt.value === value);
 	return option?.locale ? t(option.locale) : value;
 };
