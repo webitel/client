@@ -55,6 +55,7 @@ const QueueTypeProperties: Readonly<Record<number, QueueTypeProperty>> =
 				// general specific
 				'team',
 				'ringtone',
+				'agentRingtone',
 				'grantee',
 
 				// params specific
@@ -118,6 +119,7 @@ const QueueTypeProperties: Readonly<Record<number, QueueTypeProperty>> =
 				'doSchema',
 				'afterSchema',
 				'grantee',
+				'agentRingtone',
 
 				// params specific
 				'originateTimeout',
@@ -158,6 +160,7 @@ const QueueTypeProperties: Readonly<Record<number, QueueTypeProperty>> =
 				'doSchema',
 				'afterSchema',
 				'ringtone',
+				'agentRingtone',
 				'grantee',
 
 				// params specific
@@ -199,6 +202,7 @@ const QueueTypeProperties: Readonly<Record<number, QueueTypeProperty>> =
 				'strategy',
 				'team',
 				'ringtone',
+				'agentRingtone',
 				'doSchema',
 				'afterSchema',
 				'grantee',

@@ -110,6 +110,13 @@
         :search-method="RolesAPI.getLookup"
       />
 
+      <ringtone-select
+        v-if="specificControls.agentRingtone"
+        v-model:model-value="modelValue.payload.agentRingtone"
+        :disabled="disableUserInput"
+        :label="t('objects.ccenter.queues.agentRingtone')"
+      />
+
       <wt-multi-select
         v-model:model-value="modelValue.tags"
         :disabled="disableUserInput"
@@ -149,6 +156,7 @@ import { WtObject } from '@webitel/ui-sdk/enums';
 import { kebabToCamel } from '@webitel/ui-sdk/src/scripts/caseConverters';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import RingtoneSelect from '../../../../../app/components/ringtone-select.vue';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { useQueueTypeControls } from '../composables/useQueueTypeControls';
 import type { Queue } from '../types/Queue';
