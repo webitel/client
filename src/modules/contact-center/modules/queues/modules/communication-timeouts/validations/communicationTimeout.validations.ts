@@ -1,3 +1,4 @@
+import { queuePayloadSchema } from '@webitel/api-services/validations';
 import { z } from 'zod';
 
 export const communicationTimeoutSchema = z.object({
@@ -8,5 +9,7 @@ export const communicationTimeoutSchema = z.object({
 		]),
 		name: z.string().optional(),
 	}),
-	timeout: z.number().int().min(1).max(3600),
+	timeout:
+		queuePayloadSchema.shape.communicationTimeouts.unwrap().element.shape
+			.timeout,
 });

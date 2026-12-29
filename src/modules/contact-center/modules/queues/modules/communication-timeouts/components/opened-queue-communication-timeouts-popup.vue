@@ -58,21 +58,22 @@ import { useI18n } from 'vue-i18n';
 import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
 import {
 	type CommunicationTimeout,
+	type CommunicationTimeoutRow,
 	excludeTakenTypes,
 } from '../composables/useCommunicationTimeouts';
 import { communicationTimeoutSchema } from '../validations/communicationTimeout.validations';
 
 const props = defineProps<{
 	shown: boolean;
-	item?: CommunicationTimeout;
-	itemName?: string;
+	item?: CommunicationTimeoutRow;
 	takenTypeIds: number[];
 }>();
 
 const emit = defineEmits<{
 	close: [];
 	save: [
-		CommunicationTimeout,
+		item: CommunicationTimeout,
+		name?: string,
 	];
 }>();
 
@@ -96,7 +97,7 @@ const toDraft = (): Draft =>
 		? {
 				type: {
 					id: String(props.item.typeId),
-					name: props.itemName ?? String(props.item.typeId),
+					name: props.item.name,
 				},
 				timeout: props.item.timeout,
 			}
@@ -150,12 +151,16 @@ const close = () => emit('close');
 const save = async () => {
 	if (disableUserInput.value) return;
 
-	const { valid } = await r$.$validate();
-	if (!valid || !draft.value.type || !draft.value.timeout) return;
+	const { valid, data } = await r$.$validate();
+	if (!valid) return;
 
-	emit('save', {
-		typeId: Number(draft.value.type.id),
-		timeout: draft.value.timeout,
-	});
+	emit(
+		'save',
+		{
+			typeId: Number(data.type.id),
+			timeout: data.timeout,
+		},
+		data.type.name,
+	);
 };
 </script>

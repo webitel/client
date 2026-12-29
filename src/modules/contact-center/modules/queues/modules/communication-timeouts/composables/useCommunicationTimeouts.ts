@@ -2,16 +2,15 @@ import type { SortOrder } from '@webitel/ui-sdk/scripts/sortQueryAdapters';
 import { orderBy } from 'lodash-es';
 import { computed, type Ref, ref, watch } from 'vue';
 
-import type { Queue } from '../../../types/Queue';
+import type { Queue, QueuePayload } from '../../../types/Queue';
 
-export interface CommunicationTimeout {
-	typeId: number;
-	timeout: number;
-}
+export type CommunicationTimeout = NonNullable<
+	QueuePayload['communicationTimeouts']
+>[number];
 
-export interface CommunicationTimeoutRow extends CommunicationTimeout {
+export type CommunicationTimeoutRow = CommunicationTimeout & {
 	name: string;
-}
+};
 
 export type CommunicationTimeoutSortField = 'name' | 'timeout';
 
@@ -47,13 +46,6 @@ export const useCommunicationTimeouts = (
 		write(
 			communicationTimeouts.value.map((current) =>
 				current.typeId === typeId ? item : current,
-			),
-		);
-
-	const remove = (typeIds: number[]) =>
-		write(
-			communicationTimeouts.value.filter(
-				({ typeId }) => !typeIds.includes(typeId),
 			),
 		);
 
@@ -109,7 +101,11 @@ export const useCommunicationTimeouts = (
 	});
 
 	const updateSort = (
-		field: CommunicationTimeoutSortField,
+		{
+			field,
+		}: {
+			field: CommunicationTimeoutSortField;
+		},
 		order: SortOrder,
 	) => {
 		sortField.value = field;
@@ -132,7 +128,12 @@ export const useCommunicationTimeouts = (
 	};
 
 	const removeRows = (deleted: CommunicationTimeoutRow[]) => {
-		remove(deleted.map(({ typeId }) => typeId));
+		const typeIds = deleted.map(({ typeId }) => typeId);
+		write(
+			communicationTimeouts.value.filter(
+				({ typeId }) => !typeIds.includes(typeId),
+			),
+		);
 		selectedTypeIds.value = [];
 	};
 

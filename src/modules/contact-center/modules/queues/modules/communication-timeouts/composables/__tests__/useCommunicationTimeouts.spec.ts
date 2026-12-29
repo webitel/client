@@ -105,14 +105,24 @@ describe('useCommunicationTimeouts', () => {
 		const { rows, search, updateSort } = setup(items());
 		const names = () => rows.value.map(({ name }) => name);
 
-		updateSort('timeout', 'asc');
+		updateSort(
+			{
+				field: 'timeout',
+			},
+			'asc',
+		);
 		expect(names()).toEqual([
 			'Home',
 			'Work',
 			'Mobile',
 		]);
 
-		updateSort('name', 'desc');
+		updateSort(
+			{
+				field: 'name',
+			},
+			'desc',
+		);
 		expect(names()).toEqual([
 			'Work',
 			'Mobile',

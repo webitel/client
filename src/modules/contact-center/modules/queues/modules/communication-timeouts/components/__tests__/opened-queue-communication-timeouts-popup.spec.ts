@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 
 import Popup from '../opened-queue-communication-timeouts-popup.vue';
 
-const mountPopup = async (item?: { typeId: number; timeout: number }) => {
+const mountPopup = async (item?: {
+	typeId: number;
+	timeout: number;
+	name: string;
+}) => {
 	const wrapper = shallowMount(Popup, {
 		props: {
 			shown: false,
@@ -48,6 +52,7 @@ describe('communication timeout popup', () => {
 		const wrapper = await mountPopup({
 			typeId: 2,
 			timeout: 30,
+			name: 'Email',
 		});
 
 		await save(wrapper);
@@ -58,6 +63,7 @@ describe('communication timeout popup', () => {
 					typeId: 2,
 					timeout: 30,
 				},
+				'Email',
 			],
 		]);
 	});
@@ -66,6 +72,7 @@ describe('communication timeout popup', () => {
 		const wrapper = await mountPopup({
 			typeId: 2,
 			timeout: 3601,
+			name: 'Email',
 		});
 
 		await save(wrapper);

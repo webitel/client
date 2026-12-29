@@ -1,9 +1,8 @@
 <template>
   <section class="table-section">
     <communication-timeout-popup
-      :shown="editedTypeId !== null"
-      :item="editedItem"
-      :item-name="editedItemName"
+      :shown="isPopupShown"
+      :item="editedRow"
       :taken-type-ids="takenTypeIds"
       @close="closePopup"
       @save="saveItem"
@@ -48,15 +47,9 @@
         :selected="selectedRows"
         data-key="typeId"
         sortable
-        @sort="sort"
+        @sort="updateSort"
         @update:selected="updateSelected"
       >
-        <template #name="{ item }">
-          {{ item.name }}
-        </template>
-        <template #timeout="{ item }">
-          {{ item.timeout }}
-        </template>
         <template #actions="{ item }">
           <wt-icon-action
             :disabled="disableUserInput"
@@ -85,7 +78,6 @@
 
 <script lang="ts" setup>
 import { IconAction, WtObject } from '@webitel/ui-sdk/enums';
-import type { SortOrder } from '@webitel/ui-sdk/scripts/sortQueryAdapters';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -95,7 +87,6 @@ import type { Queue } from '../../../types/Queue';
 import {
 	type CommunicationTimeout,
 	type CommunicationTimeoutRow,
-	type CommunicationTimeoutSortField,
 	useCommunicationTimeouts,
 } from '../composables/useCommunicationTimeouts';
 import { useCommunicationTypeNames } from '../composables/useCommunicationTypeNames';
@@ -157,15 +148,6 @@ const headers = computed(() =>
 	})),
 );
 
-const sort = (
-	{
-		field,
-	}: {
-		field: CommunicationTimeoutSortField;
-	},
-	order: SortOrder,
-) => updateSort(field, order);
-
 const {
 	showEmpty,
 	image: imageEmpty,
@@ -177,39 +159,34 @@ const {
 	})),
 });
 
-const editedTypeId = ref<number | 'new' | null>(null);
-
-const editedItem = computed(() =>
-	communicationTimeouts.value.find(
-		({ typeId }) => typeId === editedTypeId.value,
-	),
-);
-
-const editedItemName = computed(() =>
-	editedItem.value ? typeNames.value[editedItem.value.typeId] : undefined,
-);
+const isPopupShown = ref(false);
+const editedRow = ref<CommunicationTimeoutRow>();
 
 const takenTypeIds = computed(() =>
 	communicationTimeouts.value
 		.map(({ typeId }) => typeId)
-		.filter((typeId) => typeId !== editedTypeId.value),
+		.filter((typeId) => typeId !== editedRow.value?.typeId),
 );
 
 const add = () => {
-	editedTypeId.value = 'new';
+	editedRow.value = undefined;
+	isPopupShown.value = true;
 };
 
-const edit = ({ typeId }: CommunicationTimeoutRow) => {
-	editedTypeId.value = typeId;
+const edit = (row: CommunicationTimeoutRow) => {
+	editedRow.value = row;
+	isPopupShown.value = true;
 };
 
 const closePopup = () => {
-	editedTypeId.value = null;
+	isPopupShown.value = false;
 };
 
-const saveItem = (item: CommunicationTimeout) => {
-	if (typeof editedTypeId.value === 'number') {
-		update(editedTypeId.value, item);
+const saveItem = (item: CommunicationTimeout, name?: string) => {
+	if (name) typeNames.value[item.typeId] = name;
+
+	if (editedRow.value) {
+		update(editedRow.value.typeId, item);
 	} else {
 		addItem(item);
 	}
