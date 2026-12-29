@@ -1,15 +1,13 @@
 import {
 	filledLookupSchema,
 	type flexibleLookupSchema,
-	queuePayloadSchema,
+	queueCommunicationTimeoutSchema,
 } from '@webitel/api-services/validations';
 import { z } from 'zod';
 
 export const communicationTimeoutSchema = z.object({
 	type: filledLookupSchema,
-	timeout:
-		queuePayloadSchema.shape.communicationTimeouts.unwrap().element.shape
-			.timeout,
+	timeout: queueCommunicationTimeoutSchema.shape.timeout,
 });
 
 export type CommunicationTypeLookup = z.infer<typeof flexibleLookupSchema>;
