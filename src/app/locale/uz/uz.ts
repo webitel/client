@@ -1073,6 +1073,20 @@ export default {
 				lastMessageTimeout: 'Oxirgi xabardan keyin vaqt',
 				stickyIgnoreStatus: 'Agent holati kuzatishni boshqarish',
 				ignoreCalendar: 'Kalendar kuzatishni boshqarish',
+				sequentialCommunications: 'Ketma-ket terish',
+				sequentialCommunicationsHint:
+					"A'zolchaning barcha aloqalarini bitta urinish doirasida ustuvorlik bo'yicha birma-bir terish.",
+				waitAgentSchema: "Agent yo'q holat sxemasi",
+				waitAgentSchemaHint:
+					"Max kutish vaqti ichida birorta agent bo'sh bo'lmasa, a'zolchani shu yerga uzatish.",
+				communicationTimeouts: {
+					communicationTimeouts: 'Kommunikatsiya vaqtlari',
+					title: "Kommunikatsiya turi bo'yicha originativ vaqt",
+					originateTimeout: 'Originativ vaqt',
+					timeoutSec: 'Vaqt, s',
+					addTimeout: "Kommunikatsiya turi bo'yicha vaqt qo'shish",
+					editTimeout: "Kommunikatsiya turi bo'yicha vaqtni tahrirlash",
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Resurs strategiyasi',
 					priorityBased: 'Prioritet asosida',

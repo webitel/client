@@ -179,6 +179,13 @@ const tabDescriptors = computed<Record<QueueTabId, QueueTab>>(() => ({
 		value: QueueTabId.Params,
 		pathName: QueuesRoutesName.PARAMETERS,
 	},
+	[QueueTabId.CommunicationTimeouts]: {
+		text: t(
+			'objects.ccenter.queues.communicationTimeouts.communicationTimeouts',
+		),
+		value: QueueTabId.CommunicationTimeouts,
+		pathName: QueuesRoutesName.COMMUNICATION_TIMEOUTS,
+	},
 	[QueueTabId.Processing]: {
 		text: t('objects.ccenter.queues.processing.processing'),
 		value: QueueTabId.Processing,

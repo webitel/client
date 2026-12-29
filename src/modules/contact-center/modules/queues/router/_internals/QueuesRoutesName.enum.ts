@@ -2,6 +2,7 @@ import { RouteNames } from '../../../../../../app/router/_internals/RouteNames.e
 export default Object.freeze({
 	GENERAL: `${RouteNames.Queues}-general`,
 	PARAMETERS: `${RouteNames.Queues}-parameters`,
+	COMMUNICATION_TIMEOUTS: `${RouteNames.Queues}-communication-timeouts`,
 	PROCESSING: `${RouteNames.Queues}-processing`,
 	AGENTS: `${RouteNames.Queues}-agents`,
 	SKILLS: `${RouteNames.Queues}-skills`,

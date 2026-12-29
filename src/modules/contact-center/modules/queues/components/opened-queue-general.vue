@@ -121,10 +121,29 @@
         option-label="name"
       />
 
+      <wt-single-select
+        v-if="specificControls.waitAgentSchema"
+        :disabled="disableUserInput || !hasFlowsReadAccess"
+        :label="t('objects.ccenter.queues.waitAgentSchema')"
+        :label-props="{ hint: t('objects.ccenter.queues.waitAgentSchemaHint') }"
+        :model-value="modelValue.payload.waitAgentSchemaId"
+        :search-method="hasFlowsReadAccess && loadWaitAgentSchemaOptions"
+        option-value="id"
+        @update:model-value="setWaitAgentSchemaId"
+      />
+
       <wt-textarea
         v-model:model-value="modelValue.description"
         :disabled="disableUserInput"
         :label="t('objects.description')"
+      />
+
+      <wt-switcher
+        v-if="specificControls.sequentialCommunications"
+        v-model:model-value="modelValue.payload.sequentialCommunications"
+        :disabled="disableUserInput"
+        :label="t('objects.ccenter.queues.sequentialCommunications')"
+        :label-props="{ hint: t('objects.ccenter.queues.sequentialCommunicationsHint') }"
       />
     </div>
   </section>
@@ -145,10 +164,12 @@ import {
 	TypesResourceStrategy,
 } from '@webitel/api-services/enums';
 import { EngineRoutingSchemaType } from '@webitel/api-services/gen/models';
+import type { flexibleLookupSchema } from '@webitel/api-services/validations';
 import { WtObject } from '@webitel/ui-sdk/enums';
 import { kebabToCamel } from '@webitel/ui-sdk/src/scripts/caseConverters';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import type { z } from 'zod';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { useQueueTypeControls } from '../composables/useQueueTypeControls';
 import type { Queue } from '../types/Queue';
@@ -209,4 +230,23 @@ const loadServiceFlowOptions = (params: object) =>
 			EngineRoutingSchemaType.Service,
 		],
 	});
+
+const loadWaitAgentSchemaOptions = async (params: object) => {
+	const { items, next } = await loadServiceFlowOptions(params);
+	return {
+		items: items.map((item: z.infer<typeof flexibleLookupSchema>) => ({
+			...item,
+			id: Number(item.id),
+		})),
+		next,
+	};
+};
+
+const setWaitAgentSchemaId = (id?: number | string) => {
+	if (id) {
+		modelValue.value.payload.waitAgentSchemaId = Number(id);
+	} else {
+		delete modelValue.value.payload.waitAgentSchemaId;
+	}
+};
 </script>

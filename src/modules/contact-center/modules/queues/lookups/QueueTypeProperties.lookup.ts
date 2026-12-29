@@ -202,6 +202,8 @@ const QueueTypeProperties: Readonly<Record<number, QueueTypeProperty>> =
 				'doSchema',
 				'afterSchema',
 				'grantee',
+				'waitAgentSchema',
+				'sequentialCommunications',
 
 				// params specific
 				'originateTimeout',

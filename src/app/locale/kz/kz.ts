@@ -1064,6 +1064,20 @@ export default {
 				lastMessageTimeout: 'Соңғы хабарламадан кейінгі таймақ',
 				stickyIgnoreStatus: 'Агент күйін қамту',
 				ignoreCalendar: 'Календарьді қамту',
+				sequentialCommunications: 'Тізбекті теру',
+				sequentialCommunicationsHint:
+					'Меншіктің барлық коммуникацияларын бір әрекет ішінде басымдық бойынша бірінен соң бірін теру.',
+				waitAgentSchema: 'Агент жоқ кездегі схема',
+				waitAgentSchemaHint:
+					'Максимальды күту уақыты ішінде бірде-бір агент қолжетімді болмаса, меншікті осында ауыстыру.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Коммуникация таймақтары',
+					title: 'Коммуникация түрі бойынша орнату таймақ',
+					originateTimeout: 'Орнату таймақ',
+					timeoutSec: 'Таймақ, с',
+					addTimeout: 'Коммуникация түрі бойынша таймақ қосу',
+					editTimeout: 'Коммуникация түрі бойынша таймақты өзгерту',
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Қор ресурсы стратегиясы',
 					priorityBased: 'Приоритеттік',

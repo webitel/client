@@ -19,6 +19,10 @@ const Resources = () =>
 	import('../modules/res-groups/components/opened-queue-resources.vue');
 const Skills = () =>
 	import('../modules/skills/components/opened-queue-skills.vue');
+const CommunicationTimeouts = () =>
+	import(
+		'../modules/communication-timeouts/components/opened-queue-communication-timeouts.vue'
+	);
 const General = () => import('../components/opened-queue-general.vue');
 const Params = () => import('../components/opened-queue-params.vue');
 const Processing = () => import('../components/opened-queue-processing.vue');
@@ -65,6 +69,11 @@ const QueuesRoutes: RouteRecordRaw[] = [
 				path: 'parameters',
 				name: QueuesRoutesName.PARAMETERS,
 				component: Params,
+			},
+			{
+				path: 'communication-timeouts',
+				name: QueuesRoutesName.COMMUNICATION_TIMEOUTS,
+				component: CommunicationTimeouts,
 			},
 			{
 				path: 'processing',
