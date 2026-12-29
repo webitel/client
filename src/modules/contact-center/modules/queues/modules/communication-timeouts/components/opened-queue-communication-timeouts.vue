@@ -7,6 +7,12 @@
       @close="closePopup"
       @save="saveItem"
     />
+    <delete-confirmation-popup
+      :shown="isDeleteConfirmationPopup"
+      :delete-count="deleteCount"
+      :callback="deleteCallback"
+      @close="closeDelete"
+    />
 
     <header class="table-title">
       <h3 class="table-title__title">
@@ -20,7 +26,12 @@
           :disabled:delete="disableUserInput || !selectedRows.length"
           @click:add="add"
           @click:refresh="reloadTypeNames"
-          @click:delete="removeRows(selectedRows)"
+          @click:delete="
+            askDeleteConfirmation({
+              deleted: selectedRows,
+              callback: () => removeRows(selectedRows),
+            })
+          "
         >
           <template #search-bar>
             <wt-search-bar
@@ -59,7 +70,12 @@
           <wt-icon-action
             :disabled="disableUserInput"
             action="delete"
-            @click="removeRows([item])"
+            @click="
+              askDeleteConfirmation({
+                deleted: [item],
+                callback: () => removeRows([item]),
+              })
+            "
           />
         </template>
       </wt-table>
@@ -78,6 +94,8 @@
 
 <script lang="ts" setup>
 import { IconAction, WtObject } from '@webitel/ui-sdk/enums';
+import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
+import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -158,6 +176,14 @@ const {
 		search: search.value,
 	})),
 });
+
+const {
+	isVisible: isDeleteConfirmationPopup,
+	deleteCount,
+	deleteCallback,
+	askDeleteConfirmation,
+	closeDelete,
+} = useDeleteConfirmationPopup();
 
 const isPopupShown = ref(false);
 const editedRow = ref<CommunicationTimeoutRow>();
