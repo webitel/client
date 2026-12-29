@@ -1,6 +1,8 @@
 import { CommunicationsAPI } from '@webitel/api-services/api';
 import { type Ref, ref, watch } from 'vue';
 
+import type { CommunicationTypeLookup } from '../validations/communicationTimeout.validations';
+
 export const useCommunicationTypeNames = (
 	typeIds: Ref<number[]>,
 	hasReadAccess: Ref<boolean>,
@@ -15,10 +17,7 @@ export const useCommunicationTypeNames = (
 				size: ids.length,
 			});
 			const loaded: Record<number, string> = {};
-			for (const { id, name } of items as {
-				id?: string | number;
-				name?: string;
-			}[]) {
+			for (const { id, name } of items as CommunicationTypeLookup[]) {
 				if (name) loaded[Number(id)] = name;
 			}
 			typeNames.value = {

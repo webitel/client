@@ -3,6 +3,7 @@ import { orderBy } from 'lodash-es';
 import { computed, type Ref, ref, watch } from 'vue';
 
 import type { Queue, QueuePayload } from '../../../types/Queue';
+import type { CommunicationTypeLookup } from '../validations/communicationTimeout.validations';
 
 export type CommunicationTimeout = NonNullable<
 	QueuePayload['communicationTimeouts']
@@ -14,11 +15,7 @@ export type CommunicationTimeoutRow = CommunicationTimeout & {
 
 export type CommunicationTimeoutSortField = 'name' | 'timeout';
 
-export const excludeTakenTypes = <
-	Option extends {
-		id?: string | number;
-	},
->(
+export const excludeTakenTypes = <Option extends CommunicationTypeLookup>(
 	options: Option[],
 	takenTypeIds: number[],
 ) => options.filter(({ id }) => !takenTypeIds.includes(Number(id)));

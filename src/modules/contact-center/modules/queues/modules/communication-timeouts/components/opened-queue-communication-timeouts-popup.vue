@@ -61,7 +61,11 @@ import {
 	type CommunicationTimeoutRow,
 	excludeTakenTypes,
 } from '../composables/useCommunicationTimeouts';
-import { communicationTimeoutSchema } from '../validations/communicationTimeout.validations';
+import {
+	type CommunicationTimeoutDraft,
+	type CommunicationTypeLookup,
+	communicationTimeoutSchema,
+} from '../validations/communicationTimeout.validations';
 
 const props = defineProps<{
 	shown: boolean;
@@ -84,15 +88,7 @@ const { hasReadAccess: hasCommunicationsReadAccess } = useUserAccessControl(
 	WtObject.Communication,
 );
 
-interface Draft {
-	type?: {
-		id: string | number;
-		name?: string;
-	};
-	timeout?: number;
-}
-
-const toDraft = (): Draft =>
+const toDraft = (): CommunicationTimeoutDraft =>
 	props.item
 		? {
 				type: {
@@ -106,7 +102,7 @@ const toDraft = (): Draft =>
 				timeout: undefined,
 			};
 
-const draft = ref<Draft>(toDraft());
+const draft = ref<CommunicationTimeoutDraft>(toDraft());
 
 watch(
 	() => props.shown,
@@ -136,10 +132,7 @@ const loadTypeOptions = async (params: Record<string, unknown>) => {
 
 	return {
 		items: excludeTakenTypes(
-			items as {
-				id?: string | number;
-				name?: string;
-			}[],
+			items as CommunicationTypeLookup[],
 			props.takenTypeIds,
 		),
 		next,
