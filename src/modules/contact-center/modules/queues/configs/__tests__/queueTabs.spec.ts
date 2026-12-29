@@ -49,6 +49,8 @@ describe('queue type specific tabs', () => {
 		const pathNames: Record<string, string> = {
 			[QueueTabId.General]: QueuesRoutesName.GENERAL,
 			[QueueTabId.Params]: QueuesRoutesName.PARAMETERS,
+			[QueueTabId.CommunicationTimeouts]:
+				QueuesRoutesName.COMMUNICATION_TIMEOUTS,
 			[QueueTabId.Processing]: QueuesRoutesName.PROCESSING,
 			[QueueTabId.Agents]: QueuesRoutesName.AGENTS,
 			[QueueTabId.Skills]: QueuesRoutesName.SKILLS,
@@ -84,6 +86,18 @@ describe('queue type specific tabs', () => {
 				tabs.length,
 			);
 		}
+	});
+
+	it('leads the predictive dialer tabs with communication timeouts', () => {
+		expect(QueueTypeSpecificTabs[QueueType.PREDICTIVE_DIALER][0]).toBe(
+			QueueTabId.CommunicationTimeouts,
+		);
+		const withTimeouts = allQueueTypes.filter((type) =>
+			QueueTypeSpecificTabs[type].includes(QueueTabId.CommunicationTimeouts),
+		);
+		expect(withTimeouts).toEqual([
+			QueueType.PREDICTIVE_DIALER,
+		]);
 	});
 
 	/** the shapes the migration must not quietly change */

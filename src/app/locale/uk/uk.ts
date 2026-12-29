@@ -1081,6 +1081,20 @@ export default {
 				lastMessageTimeout: 'Час очікування від останнього повідомлення',
 				stickyIgnoreStatus: 'Ігнорувати статус оператора',
 				ignoreCalendar: 'Ігнорувати календар',
+				sequentialCommunications: 'Послідовний набір',
+				sequentialCommunicationsHint:
+					"Набирати всі засоби зв'язку абонента по черзі, за пріоритетом, у межах однієї спроби.",
+				waitAgentSchema: 'Схема за відсутності операторів',
+				waitAgentSchemaHint:
+					'Перевести абонента сюди, якщо жоден оператор не стане доступним протягом максимального часу очікування.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Таймаут засобів звʼязку',
+					title: "Таймаут виклику за типом зв'язку",
+					originateTimeout: "Час очікування з'єднання",
+					timeoutSec: 'Час очікування, с',
+					addTimeout: "Додати таймаут за типом зв'язку",
+					editTimeout: "Редагувати таймаут за типом зв'язку",
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Стратегія вибору ресурсів',
 					priorityBased: 'По черзі по пріоритетах',

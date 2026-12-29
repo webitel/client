@@ -1073,6 +1073,20 @@ export default {
 				lastMessageTimeout: 'Czas oczekiwania od ostatniej wiadomości',
 				stickyIgnoreStatus: 'Ignoruj status agenta',
 				ignoreCalendar: 'Ignoruj kalendarz',
+				sequentialCommunications: 'Wybieranie sekwencyjne',
+				sequentialCommunicationsHint:
+					'Wybieraj wszystkie komunikacje członka po kolei, według priorytetu, w ramach jednej próby.',
+				waitAgentSchema: 'Schemat przy braku agentów',
+				waitAgentSchemaHint:
+					'Przekaż członka tutaj, jeśli żaden agent nie będzie dostępny w ciągu parametru Maksymalny czas oczekiwania.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Limity czasu komunikacji',
+					title: 'Czas początkowego połączenia według typu komunikacji',
+					originateTimeout: 'Czas początkowego połączenia',
+					timeoutSec: 'Czas oczekiwania, s',
+					addTimeout: 'Dodaj czas oczekiwania według typu komunikacji',
+					editTimeout: 'Edytuj czas oczekiwania według typu komunikacji',
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Strategia zasobów',
 					priorityBased: 'Priorytetowa',

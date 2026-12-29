@@ -4,6 +4,7 @@ import { QueueType } from '@webitel/ui-sdk/enums';
 export const QueueTabId = {
 	General: 'general',
 	Params: 'params',
+	CommunicationTimeouts: 'communication-timeouts',
 	Processing: 'processing',
 	Agents: 'agents',
 	Skills: 'skills',
@@ -67,6 +68,7 @@ export const QueueTypeSpecificTabs: Record<number, QueueTabId[]> = {
 		QueueTabId.Amd,
 	],
 	[QueueType.PREDICTIVE_DIALER]: [
+		QueueTabId.CommunicationTimeouts,
 		QueueTabId.Processing,
 		QueueTabId.Agents,
 		QueueTabId.Skills,

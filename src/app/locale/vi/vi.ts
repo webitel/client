@@ -1068,6 +1068,20 @@ export default {
 				lastMessageTimeout: 'Thời gian chờ từ tin nhắn cuối cùng',
 				stickyIgnoreStatus: 'Bỏ qua trạng thái đại lý',
 				ignoreCalendar: 'Bỏ qua lịch',
+				sequentialCommunications: 'Quay số tuần tự',
+				sequentialCommunicationsHint:
+					'Quay lần lượt tất cả liên lạc của thành viên, theo mức ưu tiên, trong một lần thử.',
+				waitAgentSchema: 'Sơ đồ khi không có đại lý',
+				waitAgentSchemaHint:
+					'Chuyển thành viên đến đây nếu không có đại lý nào sẵn sàng trong Thời gian chờ tối đa.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Thời gian chờ theo liên lạc',
+					title: 'Thời gian xuất phát theo loại liên lạc',
+					originateTimeout: 'Thời gian xuất phát',
+					timeoutSec: 'Thời gian chờ, giây',
+					addTimeout: 'Thêm thời gian chờ theo loại liên lạc',
+					editTimeout: 'Sửa thời gian chờ theo loại liên lạc',
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Chiến lược tài nguyên',
 					priorityBased: 'Dựa trên ưu tiên',

@@ -1077,6 +1077,20 @@ export default {
 				lastMessageTimeout: 'Tiempo de espera desde el último mensaje',
 				stickyIgnoreStatus: 'Ignorar estado del agente',
 				ignoreCalendar: 'Ignorar calendario',
+				sequentialCommunications: 'Marcación secuencial',
+				sequentialCommunicationsHint:
+					'Marcar todas las comunicaciones del miembro una por una, por prioridad, dentro de un mismo intento.',
+				waitAgentSchema: 'Esquema sin agentes',
+				waitAgentSchemaHint:
+					'Transferir el miembro aquí si no hay ningún agente disponible dentro del Tiempo máximo de espera.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Tiempos de espera de comunicación',
+					title: 'Tiempo de origen por tipo de comunicación',
+					originateTimeout: 'Tiempo de origen',
+					timeoutSec: 'Tiempo de espera, s',
+					addTimeout: 'Añadir tiempo de espera por tipo de comunicación',
+					editTimeout: 'Editar tiempo de espera por tipo de comunicación',
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Estrategia de recursos',
 					priorityBased: 'Basado en prioridad',

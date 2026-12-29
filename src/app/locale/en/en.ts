@@ -1068,6 +1068,20 @@ export default {
 				lastMessageTimeout: 'Timeout from the last message',
 				stickyIgnoreStatus: 'Ignore agent status',
 				ignoreCalendar: 'Ignore calendar',
+				sequentialCommunications: 'Sequential dialing',
+				sequentialCommunicationsHint:
+					'Dial all member communications one by one, by priority, within one attempt.',
+				waitAgentSchema: 'No agent schema',
+				waitAgentSchemaHint:
+					'Transfer the member here if no agent is available within Max wait time.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Communication timeouts',
+					title: 'Originate timeout by communication type',
+					originateTimeout: 'Originate timeout',
+					timeoutSec: 'Timeout, sec',
+					addTimeout: 'Add timeout by communication type',
+					editTimeout: 'Edit timeout by communication type',
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Resource strategy',
 					priorityBased: 'Priority based',

@@ -1075,6 +1075,20 @@ export default {
 				lastMessageTimeout: 'Timp de așteptare de la ultimul mesaj',
 				stickyIgnoreStatus: 'Ignoră starea agentului',
 				ignoreCalendar: 'Ignoră calendar',
+				sequentialCommunications: 'Apelare secvențială',
+				sequentialCommunicationsHint:
+					'Apelează toate comunicațiile membrului una câte una, după prioritate, în cadrul unei singure încercări.',
+				waitAgentSchema: 'Schema fără agenți',
+				waitAgentSchemaHint:
+					'Transferă membrul aici dacă niciun agent nu devine disponibil în intervalul Timp de așteptare maxim.',
+				communicationTimeouts: {
+					communicationTimeouts: 'Timpi de așteptare pentru comunicare',
+					title: 'Timp de origine după tipul de comunicare',
+					originateTimeout: 'Timp de origine',
+					timeoutSec: 'Timp de așteptare, sec',
+					addTimeout: 'Adaugă timp de așteptare după tipul de comunicare',
+					editTimeout: 'Editează timpul de așteptare după tipul de comunicare',
+				},
 				resourceStrategy: {
 					resourceStrategy: 'Strategie resurse',
 					priorityBased: 'Bazat pe prioritate',

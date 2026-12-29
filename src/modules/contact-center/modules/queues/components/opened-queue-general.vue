@@ -121,10 +121,28 @@
         option-label="name"
       />
 
+      <wt-single-select
+        v-if="specificControls.waitAgentSchema"
+        :disabled="disableUserInput || !hasFlowsReadAccess"
+        :label="t('objects.ccenter.queues.waitAgentSchema')"
+        :label-props="{ hint: t('objects.ccenter.queues.waitAgentSchemaHint') }"
+        :model-value="waitAgentSchema"
+        :search-method="hasFlowsReadAccess && loadServiceFlowOptions"
+        @update:model-value="selectWaitAgentSchema"
+      />
+
       <wt-textarea
         v-model:model-value="modelValue.description"
         :disabled="disableUserInput"
         :label="t('objects.description')"
+      />
+
+      <wt-switcher
+        v-if="specificControls.sequentialCommunications"
+        v-model:model-value="modelValue.payload.sequentialCommunications"
+        :disabled="disableUserInput"
+        :label="t('objects.ccenter.queues.sequentialCommunications')"
+        :label-props="{ hint: t('objects.ccenter.queues.sequentialCommunicationsHint') }"
       />
     </div>
   </section>
@@ -151,6 +169,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
 import { useQueueTypeControls } from '../composables/useQueueTypeControls';
+import { useWaitAgentSchema } from '../composables/useWaitAgentSchema';
 import type { Queue } from '../types/Queue';
 
 const modelValue = defineModel<Queue>({
@@ -186,6 +205,11 @@ const { hasReadAccess: hasRolesReadAccess } = useUserAccessControl(
 
 const { specificControls, isFieldRequired } = useQueueTypeControls(
 	() => modelValue.value?.type as number | undefined,
+);
+
+const { waitAgentSchema, selectWaitAgentSchema } = useWaitAgentSchema(
+	modelValue,
+	hasFlowsReadAccess,
 );
 
 const strategyOptions = computed(() =>
