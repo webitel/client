@@ -33,7 +33,7 @@
 		"@webitel/styleguide": "~26.12",
 		"@webitel/ui-datalist": "~26.12",
 		"@webitel/ui-sdk": "~26.12",
-		"axios": "^1.18.1",
+		"axios": "^1.23.0",
 		"clipboard-copy": "^4.0.1",
 		"cron-validator": "^1.4.0",
 		"cronstrue": "^2.13.0",
