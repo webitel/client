@@ -11,6 +11,10 @@
       :callback="deleteCallback"
       @close="closeDelete"
     />
+    <whatsapp-phone-numbers-popup
+      :numbers="numbers"
+      @close="numbers = null"
+    />
 
     <div class="opened-card-input-grid opened-card-input-grid--w50">
       <wt-input-text
@@ -46,7 +50,16 @@
           {{ item.phoneNumbers[0]?.verifiedName }}
         </template>
         <template #number="{ item }">
-          {{ item.phoneNumbers[0]?.displayPhoneNumber }}
+          <div class="opened-chat-gateway-messenger-whatsapp__number">
+            {{ item.phoneNumbers[0]?.displayPhoneNumber }}
+            <wt-chip
+              v-if="item.phoneNumbers.length > 1"
+              class="opened-chat-gateway-messenger-whatsapp__numbers-chip"
+              @click="numbers = item.phoneNumbers"
+            >
+              +{{ item.phoneNumbers.length - 1 }}
+            </wt-chip>
+          </div>
         </template>
         <template #review="{ item }">
           {{ item.phoneNumbers[0]?.nameStatus }}
@@ -82,17 +95,19 @@
 import {
 	ChatGatewayChannelsAPI,
 	type WhatsappAccount,
+	type WhatsappPhoneNumber,
 } from '@webitel/api-services/api';
 import { ChatGatewayChannelSetup } from '@webitel/api-services/enums';
 import type { ChatGatewayCard } from '@webitel/api-services/validations';
 import { IconAction } from '@webitel/ui-sdk/enums';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../../../../../app/composables/useUserAccessControl';
 import { useMessengerList } from '../composables/useMessengerList';
+import WhatsappPhoneNumbersPopup from './whatsapp-phone-numbers-popup.vue';
 
 const modelValue = defineModel<ChatGatewayCard>({
 	required: true,
@@ -121,6 +136,9 @@ const {
 	uri: () => modelValue.value.uri,
 	getList: ChatGatewayChannelsAPI.getWhatsappAccounts,
 });
+
+/** [Claude] numbers of the account whose "+N" chip was clicked, shown in a popup */
+const numbers = ref<WhatsappPhoneNumber[] | null>(null);
 
 const headers = computed(() => [
 	{
@@ -164,6 +182,16 @@ const deleteAccount = (item: WhatsappAccount) =>
 </script>
 
 <style scoped>
+.opened-chat-gateway-messenger-whatsapp__number {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.opened-chat-gateway-messenger-whatsapp__numbers-chip {
+  cursor: pointer;
+}
+
 .opened-chat-gateway-messenger-whatsapp__actions-wrap {
   display: flex;
   align-items: center;

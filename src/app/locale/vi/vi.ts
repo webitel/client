@@ -696,6 +696,7 @@ export default {
 						status: 'Trạng thái',
 						number: 'Số điện thoại',
 						review: 'Đánh giá',
+						phoneNumberDetails: 'Chi tiết số điện thoại',
 					},
 				},
 				viber: {
