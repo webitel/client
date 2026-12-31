@@ -9,7 +9,10 @@
       {{ t('objects.importJSON') }}
     </template>
     <template #main>
-      <form>
+      <p v-if="isInvalidFile">
+        {{ t('objects.routing.flow.importInvalidFile') }}
+      </p>
+      <form v-else>
         <wt-checkbox
           v-model:selected="create"
           :label="t('objects.routing.flow.createNew')"
@@ -20,11 +23,14 @@
           :regle-validation="r$.$fields.name"
           required
         />
+        <p v-if="!create && target">
+          {{ t('objects.routing.flow.overwriteTarget', { name: target.name, id: target.id }) }}
+        </p>
       </form>
     </template>
     <template #actions>
       <wt-button
-        :disabled="r$.$invalid"
+        :disabled="isSaveDisabled"
         @click="save"
       >
         {{ t('objects.add') }}
@@ -44,8 +50,10 @@ import { useRegleSchema } from '@regle/schemas';
 import { FlowsAPI } from '@webitel/api-services/api';
 import { type FlowCard, flowSchema } from '@webitel/api-services/validations';
 import { ButtonColor } from '@webitel/ui-sdk/enums';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+
+import { parseFlowFile } from '../../scripts/parseFlowFile';
 
 const props = defineProps<{
 	file: File | null;
@@ -72,6 +80,16 @@ const { r$ } = useRegleSchema(
 	},
 );
 
+const isInvalidFile = ref(false);
+const target = ref<{
+	id: string;
+	name?: string;
+} | null>(null);
+
+const isSaveDisabled = computed(
+	() => isInvalidFile.value || r$.$invalid || (!create.value && !target.value),
+);
+
 const close = () => emit('close');
 
 const save = async () => {
@@ -84,7 +102,7 @@ const save = async () => {
 		});
 	} else {
 		await FlowsAPI.update({
-			itemId: flow.value.id,
+			itemId: target.value.id,
 			itemInstance: flow.value,
 		});
 	}
@@ -95,8 +113,34 @@ watch(
 	() => props.file,
 	async (file) => {
 		if (!file) return;
-		flow.value = JSON.parse(await file.text());
+		const parsed = parseFlowFile(await file.text());
+		isInvalidFile.value = !parsed;
+		flow.value = parsed ?? {
+			name: '',
+		};
 		r$.$touch();
+	},
+);
+
+watch(
+	[
+		create,
+		() => flow.value.id,
+	],
+	async ([isCreate, id]) => {
+		target.value = null;
+		if (isCreate || !id) return;
+
+		const { name } = await FlowsAPI.get({
+			itemId: id,
+		});
+
+		if (!create.value && flow.value.id === id) {
+			target.value = {
+				id: String(id),
+				name,
+			};
+		}
 	},
 );
 </script>

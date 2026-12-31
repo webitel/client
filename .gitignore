@@ -10,6 +10,8 @@ unused
 # local env files
 .env.local
 .env.*.local
+*.pem
+*.key
 
 # Log files
 npm-debug.log*

@@ -27,8 +27,10 @@ const openMessengerWindow = ({
 	);
 	if (!popup) return;
 
+	const { origin } = new URL(url, window.location.origin);
+
 	const onMessage = (msg: MessageEvent<MessengerWindowMessage>) => {
-		if (msg.source === popup) listener(msg);
+		if (msg.source === popup && msg.origin === origin) listener(msg);
 	};
 	window.addEventListener('message', onMessage);
 	removeListener = () => window.removeEventListener('message', onMessage);

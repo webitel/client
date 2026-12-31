@@ -49,6 +49,7 @@ export interface ParameterDescriptor {
 		keyProperty: string;
 		labelProperty: string;
 	};
+	secret?: boolean;
 	// excluded from the "add parameter" list
 	hidden?: boolean;
 }

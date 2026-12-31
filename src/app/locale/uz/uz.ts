@@ -356,8 +356,8 @@ export default {
 					dialog: 'Dialog',
 					onhold: 'On hold',
 				},
-				passwordSetFromAccount:
-					"Agar parolni o'rnatmoqchi bo'lmasangiz, u hisobingiz bilan bir xil bo'ladi",
+				passwordGenerated:
+					"Agar parol o'rnatmasangiz, tasodifiy parol yaratiladi",
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -593,6 +593,8 @@ export default {
 				flow: 'Flow sxemasi | Flow sxemalar',
 				allFlowSchemas: 'Barcha flow sxemalar',
 				createFlowSelectionPopup: 'Yangi flow yaratish',
+				importInvalidFile: "Faylda yaroqli sxema yo'q",
+				overwriteTarget: '"{name}" sxemasi (ID {id}) qayta yoziladi',
 				createNew: "Yangi qo'shishmi?",
 				editor: 'Tahrirlash',
 				diagram: {

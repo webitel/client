@@ -159,6 +159,7 @@ import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useUserAccessControl } from '../../../../../app/composables/useUserAccessControl';
+import { isHttpsUrl } from '../scripts/isHttpsUrl';
 import { useEmailProfileCardStore } from '../stores/card/emailProfileCardStore';
 
 const modelValue = defineModel<EngineEmailProfile>({
@@ -266,7 +267,7 @@ const auth = async () => {
 	const { redirect_url: redirectUrl } = await EmailProfilesAPI.login({
 		id,
 	});
-	if (redirectUrl) window.parent.location.replace(redirectUrl);
+	if (isHttpsUrl(redirectUrl)) window.location.replace(redirectUrl);
 };
 </script>
 

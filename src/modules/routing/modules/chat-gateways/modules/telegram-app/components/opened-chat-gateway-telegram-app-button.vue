@@ -24,7 +24,7 @@ import { ButtonColor } from '@webitel/ui-sdk/enums';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { getAppUrls } from '../../../../../../../app/api/getAppUrls';
+import { getChatUrl } from '../../../../../../../app/api/getAppUrls';
 import openMessengerWindow from '../../../scripts/openMessengerWindow';
 
 const props = defineProps<{
@@ -35,7 +35,9 @@ const { t } = useI18n();
 
 const channelParams = (): ChatGatewayChannelParams => ({
 	uri: props.uri,
-	appUrls: getAppUrls(),
+	appUrls: {
+		chatUrl: getChatUrl(),
+	},
 });
 
 const state = ref<TelegramAppAuthState>({});

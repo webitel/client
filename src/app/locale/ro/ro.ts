@@ -356,8 +356,8 @@ export default {
 					dialog: 'Dialog',
 					onhold: 'Pe hol',
 				},
-				passwordSetFromAccount:
-					'Dacă nu setați parola, va fi aceeași ca și contul',
+				passwordGenerated:
+					'Dacă nu setați parola, va fi generată una aleatorie',
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -593,6 +593,8 @@ export default {
 				flow: 'Schema flux | Scheme de flux',
 				allFlowSchemas: 'Toate schemele de flux',
 				createFlowSelectionPopup: 'Creează un nou flux',
+				importInvalidFile: 'Fișierul nu conține o schemă validă',
+				overwriteTarget: 'Schema "{name}" (ID {id}) va fi suprascrisă',
 				createNew: 'Creează nou?',
 				editor: 'Editor',
 				diagram: {

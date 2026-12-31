@@ -350,8 +350,8 @@ export default {
 					dialog: 'Dialog',
 					onhold: 'On hold',
 				},
-				passwordSetFromAccount:
-					"If you won't set password, it would be the same as account",
+				passwordGenerated:
+					"If you don't set a password, a random one will be generated",
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -589,6 +589,8 @@ export default {
 				flow: 'Flow schema | Flow schemas',
 				allFlowSchemas: 'All flow schemas',
 				createFlowSelectionPopup: 'Create new flow',
+				importInvalidFile: 'The file is not a valid flow',
+				overwriteTarget: 'Flow "{name}" (ID {id}) will be overwritten',
 				createNew: 'Create new?',
 				editor: 'Editor',
 				diagram: {

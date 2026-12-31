@@ -7,7 +7,7 @@ const getServicesOrigin = () =>
 		: new URL(import.meta.env.VITE_API_URL, window.location.origin).origin;
 
 /** [Claude] `VITE_CHAT_URL` comes as `chat` or `/chat`; both resolve against the services origin */
-const getChatUrl = () => {
+export const getChatUrl = () => {
 	const chatPath = import.meta.env.VITE_CHAT_URL;
 	return chatPath
 		? new URL(chatPath, `${getServicesOrigin()}/`).toString()

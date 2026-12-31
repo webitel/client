@@ -1,5 +1,14 @@
 <template>
+  <wt-password
+    v-if="descriptor?.secret"
+    :label="t('vocabulary.values', 1)"
+    :regle-validation="regleValidation"
+    :model-value="modelValue"
+    required
+    @update:model-value="emit('update:modelValue', $event)"
+  />
   <wt-input-text
+    v-else
     :label="t('vocabulary.values', 1)"
     :regle-validation="regleValidation"
     :model-value="modelValue"

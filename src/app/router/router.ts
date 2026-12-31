@@ -160,7 +160,7 @@ export const initRouter = async ({
 		router.beforeEach(guard);
 	});
 
-	window.router = router;
+	if (import.meta.env.DEV) window.router = router;
 
 	return router;
 };

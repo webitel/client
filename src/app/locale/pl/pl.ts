@@ -355,8 +355,8 @@ export default {
 					dialog: 'Dialog',
 					onhold: 'Na hol',
 				},
-				passwordSetFromAccount:
-					'Jeśli nie ustawisz hasła, będzie ono takie samo jak konto',
+				passwordGenerated:
+					'Jeśli nie ustawisz hasła, zostanie wygenerowane losowe',
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -592,6 +592,8 @@ export default {
 				flow: 'Schemat przepływu | Schematy przepływów',
 				allFlowSchemas: 'Wszystkie schematy przepływów',
 				createFlowSelectionPopup: 'Utwórz nowy przepływ',
+				importInvalidFile: 'Plik nie zawiera poprawnego schematu',
+				overwriteTarget: 'Schemat "{name}" (ID {id}) zostanie nadpisany',
 				createNew: 'Utwórz nowy?',
 				editor: 'Edytor',
 				diagram: {

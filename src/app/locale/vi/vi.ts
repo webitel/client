@@ -354,8 +354,8 @@ export default {
 					dialog: 'Trò chuyện',
 					onhold: 'Đang giữ',
 				},
-				passwordSetFromAccount:
-					'Nếu bạn không đặt mật khẩu, nó sẽ giống như tài khoản',
+				passwordGenerated:
+					'Nếu bạn không đặt mật khẩu, một mật khẩu ngẫu nhiên sẽ được tạo',
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -589,6 +589,8 @@ export default {
 				flow: 'Sơ đồ luồng',
 				allFlowSchemas: 'Tất cả sơ đồ luồng',
 				createFlowSelectionPopup: 'Tạo luồng mới',
+				importInvalidFile: 'Tệp không chứa lược đồ hợp lệ',
+				overwriteTarget: 'Lược đồ "{name}" (ID {id}) sẽ bị ghi đè',
 				createNew: 'Tạo mới?',
 				editor: 'Trình soạn thảo',
 				diagram: {

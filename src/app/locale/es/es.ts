@@ -357,8 +357,8 @@ export default {
 					dialog: 'Diálogo',
 					onhold: 'En espera',
 				},
-				passwordSetFromAccount:
-					'Si no establece contraseña, será la misma que la cuenta',
+				passwordGenerated:
+					'Si no establece una contraseña, se generará una aleatoria',
 				csvMappingFields: {
 					account: ({ linked }) => linked('webitelUI.headerActions.account'),
 					name: ({ linked }) => linked('reusable.name'),
@@ -595,6 +595,8 @@ export default {
 				flow: 'Esquema de flujo | Esquemas de flujo',
 				allFlowSchemas: 'Todos los esquemas de flujo',
 				createFlowSelectionPopup: 'Crear nuevo flujo',
+				importInvalidFile: 'El archivo no contiene un esquema válido',
+				overwriteTarget: 'El esquema "{name}" (ID {id}) se sobrescribirá',
 				createNew: '¿Crear nuevo?',
 				editor: 'Editor',
 				diagram: {

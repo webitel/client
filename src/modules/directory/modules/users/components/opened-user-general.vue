@@ -25,6 +25,7 @@
           />
 
           <wt-password
+            v-if="canSetPassword"
             v-model:model-value="modelValue.password"
             hide-hash
             :disabled="disableUserCardInput"
@@ -287,10 +288,16 @@ const userStatusView = computed(() =>
 			},
 );
 
+const hasChangePasswordAccess = computed(() =>
+	hasSpecialGlobalActionAccess(SpecialGlobalAction.ChangeUserPassword),
+);
+
+const canSetPassword = computed(
+	() => !modelValue.value.id || hasChangePasswordAccess.value,
+);
+
 const isDisplayQRCode = computed(
-	() =>
-		hasSpecialGlobalActionAccess(SpecialGlobalAction.ChangeUserPassword) &&
-		!!modelValue.value.totpUrl,
+	() => hasChangePasswordAccess.value && !!modelValue.value.totpUrl,
 );
 
 const isActiveLogout = computed(

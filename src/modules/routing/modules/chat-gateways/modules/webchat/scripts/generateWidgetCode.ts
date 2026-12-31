@@ -10,6 +10,26 @@ export interface WidgetUrls {
 	chatPath: string;
 }
 
+const WEB_SOCKET_PROTOCOLS = [
+	'wss:',
+	'ws:',
+];
+
+const CHANNEL_PROTOCOLS = [
+	'https:',
+	'mailto:',
+	'viber:',
+];
+
+const hasProtocol = (url: string | undefined, protocols: string[]) =>
+	!!url && URL.canParse(url) && protocols.includes(new URL(url).protocol);
+
+const toScriptLiteral = (value: unknown) =>
+	JSON.stringify(value, null, 4).replace(
+		/[<\u2028\u2029]/g,
+		(char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
+	);
+
 /** [Claude] `chat` + `/bot` → `/chat/bot`: the env path may come with or without its slash */
 const joinPath = (...parts: string[]) =>
 	`/${parts.join('/')}`.replace(/\/{2,}/g, '/');
@@ -75,7 +95,10 @@ const getAlternativeChannelsConfig = (
 ) => {
 	const enabledChannels = Object.fromEntries(
 		Object.entries(channels)
-			.filter(([, { enabled, url }]) => enabled && url)
+			.filter(
+				([, { enabled, url }]) =>
+					enabled && hasProtocol(url, CHANNEL_PROTOCOLS),
+			)
 			.map(([channel, { url }]) => [
 				channel,
 				url,
@@ -90,7 +113,7 @@ const getCallConfig = (
 ) =>
 	enabled
 		? {
-				url,
+				url: hasProtocol(url, WEB_SOCKET_PROTOCOLS) ? url : undefined,
 				id: uri.slice(1),
 			}
 		: undefined;
@@ -145,7 +168,7 @@ export const generateWidgetCode = (
         widgetEl.setAttribute('id', 'wt-omnichannel-widget');
         body.appendChild(widgetEl);
 
-        const config = ${JSON.stringify(config, null, 4)};
+        const config = ${toScriptLiteral(config)};
 
         const app = new WtOmniWidget('#wt-omnichannel-widget', config);
       };

@@ -19,6 +19,8 @@ import {
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { generateDevicePassword } from '../scripts/generateDevicePassword';
+
 defineProps<{
 	file: File;
 	importRunner?: ImportRunner;
@@ -74,14 +76,14 @@ const mappingFields = ref<CsvMappingField[]>([
 		required: false,
 		locale: `${baseLocale}.password`,
 		csv: '',
-		tooltip: t('objects.directory.devices.passwordSetFromAccount'),
+		tooltip: t('objects.directory.devices.passwordGenerated'),
 	},
 ]);
 
 const close = () => emit('close');
 
 const addItem = (item: Record<string, string>) => {
-	if (!item.password) item.password = item.account;
+	if (!item.password) item.password = generateDevicePassword();
 	return DevicesAPI.add({
 		itemInstance: item,
 		// [Claude] the import shows its own error; server errors still show theirs (WTEL-11052)
